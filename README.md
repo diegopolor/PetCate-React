@@ -92,6 +92,7 @@ URLs por defecto:
 | `npm run lint:fix`     | `eslint . --fix`                         | Corrige automáticamente reglas reparables de ESLint.         |
 | `npm run format`       | `prettier --write .`                     | Formatea todos los archivos con Prettier.                    |
 | `npm run format:check` | `prettier --check .`                     | Verifica el cumplimiento de formato Prettier sin modificar.  |
+| `npm test`             | `vitest run`                             | Ejecuta las pruebas de autenticación y autorización.         |
 
 ---
 
@@ -186,11 +187,13 @@ El enrutamiento se gestiona en `src/routes/AppRouter.jsx` dentro de `MainLayout`
 | ----------- | -------------- | ------------------------------------------------------------------ |
 | `/`         | `HomePage`     | Exploración de proveedores, filtros combinados y modal de detalle. |
 | `/home`     | Redirect → `/` | Redirección al panel principal.                                    |
-| `/info`     | `InfoPage`     | Perfil del propietario, listado de mascotas y registro de fichas.  |
-| `/bookings` | `BookingsPage` | Vista reservada para el módulo de reservas y panel de proveedor.   |
-| `/login`    | `LoginPage`    | Vista reservada para autenticación.                                |
-| `/register` | `RegisterPage` | Vista reservada para registro de usuarios.                         |
+| `/info`     | `InfoPage`     | Perfil del propietario, mascotas y fichas. Solo `propietario`.     |
+| `/bookings` | `BookingsPage` | Reservas y panel de proveedor. Requiere sesión (ambos roles).      |
+| `/login`    | `LoginPage`    | Inicio de sesión y recuperación simulada. Solo invitados.          |
+| `/register` | `RegisterPage` | Registro de propietarios y proveedores. Solo invitados.            |
 | `*`         | Redirect → `/` | Redirección por defecto para rutas no definidas.                   |
+
+La política de acceso por rol (`src/utils/routeAccess.js`) es la única fuente de verdad para el router y para el filtrado de la navegación. Ver [`docs/authentication.md`](docs/authentication.md).
 
 ### Funcionalidades Migradas
 
@@ -219,6 +222,9 @@ Endpoints disponibles al ejecutar `npm run server`:
 | `POST` | `/pets`          | Registra una nueva ficha de mascota en `server/db.json`. |
 | `GET`  | `/ownerProfile`  | Obtiene los datos del perfil del propietario.            |
 | `GET`  | `/bookings`      | Colección base reservada para el módulo de citas.        |
+| `GET`  | `/users?email=`  | Consulta de usuarios para el login simulado.             |
+| `GET`  | `/users/:id`     | Revalida la sesión y el rol al cargar la aplicación.     |
+| `POST` | `/users`         | Registra un propietario o proveedor.                     |
 
 ---
 
