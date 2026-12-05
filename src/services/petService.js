@@ -1,19 +1,14 @@
 import apiClient from './apiClient';
-import { DEFAULT_OWNER_PROFILE, FALLBACK_PETS } from '../utils/constants';
 import { resolvePetEmoji } from '../utils/formatters';
 
 /**
  * Servicio de acceso a datos de mascotas y perfil del propietario.
- * Consume JSON Server y usa respaldo local si la API no está en ejecución.
+ * La fuente de verdad es JSON Server; los errores se propagan al llamador.
  */
 export const petService = {
   async getAll() {
-    try {
-      const { data } = await apiClient.get('/pets');
-      return Array.isArray(data) ? data : FALLBACK_PETS;
-    } catch {
-      return FALLBACK_PETS;
-    }
+    const { data } = await apiClient.get('/pets');
+    return data;
   },
 
   async create(petPayload) {
@@ -26,23 +21,12 @@ export const petService = {
       notes: petPayload.notes.trim(),
     };
 
-    try {
-      const { data } = await apiClient.post('/pets', newPet);
-      return data;
-    } catch {
-      return {
-        ...newPet,
-        id: String(Date.now()),
-      };
-    }
+    const { data } = await apiClient.post('/pets', newPet);
+    return data;
   },
 
   async getOwnerProfile() {
-    try {
-      const { data } = await apiClient.get('/ownerProfile');
-      return data || DEFAULT_OWNER_PROFILE;
-    } catch {
-      return DEFAULT_OWNER_PROFILE;
-    }
+    const { data } = await apiClient.get('/ownerProfile');
+    return data;
   },
 };

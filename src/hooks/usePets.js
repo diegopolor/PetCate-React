@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { petService } from '../services/petService';
-import { DEFAULT_OWNER_PROFILE, FALLBACK_PETS } from '../utils/constants';
 
 /**
  * Hook que gestiona el perfil del propietario, la lista de mascotas y su registro.
  */
 export function usePets() {
-  const [pets, setPets] = useState(FALLBACK_PETS);
-  const [ownerProfile, setOwnerProfile] = useState(DEFAULT_OWNER_PROFILE);
+  const [pets, setPets] = useState([]);
+  const [ownerProfile, setOwnerProfile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -17,15 +17,19 @@ export function usePets() {
 
     async function loadPetData() {
       setIsLoading(true);
-      const [petsData, profileData] = await Promise.all([
-        petService.getAll(),
-        petService.getOwnerProfile(),
-      ]);
-
-      if (isMounted) {
-        setPets(petsData);
-        setOwnerProfile(profileData);
-        setIsLoading(false);
+      try {
+        const [petsData, profileData] = await Promise.all([
+          petService.getAll(),
+          petService.getOwnerProfile(),
+        ]);
+        if (isMounted) {
+          setPets(petsData);
+          setOwnerProfile(profileData);
+        }
+      } catch (err) {
+        if (isMounted) setError(err);
+      } finally {
+        if (isMounted) setIsLoading(false);
       }
     }
 
@@ -59,6 +63,7 @@ export function usePets() {
     pets,
     ownerProfile,
     isLoading,
+    error,
     isFormOpen,
     isSubmitting,
     toggleForm,

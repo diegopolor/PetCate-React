@@ -49,7 +49,7 @@ export function InfoPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-4">
-          <OwnerProfileCard profile={ownerProfile} />
+          {ownerProfile ? <OwnerProfileCard profile={ownerProfile} /> : null}
         </div>
 
         <div className="lg:col-span-8">

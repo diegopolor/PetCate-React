@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { providerService } from '../services/providerService';
-import { FALLBACK_PROVIDERS, MAX_PRICE_UNLIMITED } from '../utils/constants';
+import { MAX_PRICE_UNLIMITED } from '../utils/constants';
 
 const INITIAL_FILTERS = {
   category: 'ALL',
@@ -12,19 +12,23 @@ const INITIAL_FILTERS = {
  * Hook que encapsula la carga y el filtrado multidimensional de proveedores.
  */
 export function useProviders() {
-  const [providers, setProviders] = useState(FALLBACK_PROVIDERS);
+  const [providers, setProviders] = useState([]);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
 
     async function loadProviders() {
       setIsLoading(true);
-      const data = await providerService.getAll();
-      if (isMounted) {
-        setProviders(data);
-        setIsLoading(false);
+      try {
+        const data = await providerService.getAll();
+        if (isMounted) setProviders(data);
+      } catch (err) {
+        if (isMounted) setError(err);
+      } finally {
+        if (isMounted) setIsLoading(false);
       }
     }
 
@@ -70,6 +74,7 @@ export function useProviders() {
     totalCount: providers.length,
     filters,
     isLoading,
+    error,
     updateFilter,
     selectCategory,
     resetFilters,

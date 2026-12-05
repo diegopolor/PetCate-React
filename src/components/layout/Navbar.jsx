@@ -1,10 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router-dom';
-import {
-  APP_BRAND,
-  DEFAULT_SESSION_USER,
-  NAV_ITEMS,
-} from '../../utils/constants';
+import { APP_BRAND, NAV_ITEMS } from '../../utils/constants';
 import { LanguageSwitcher } from '../common/LanguageSwitcher';
 import { UserSessionBadge } from '../common/UserSessionBadge';
 import { Badge } from '../ui/Badge';
@@ -15,7 +11,7 @@ import { Badge } from '../ui/Badge';
 export function Navbar({
   brand = APP_BRAND,
   navItems = NAV_ITEMS,
-  sessionUser = DEFAULT_SESSION_USER,
+  sessionUser = null,
   showNavigation = true,
   showLanguageSwitcher = true,
 }) {
