@@ -46,9 +46,9 @@
         "ZonaSinResultados": "Otras zonas (Sin cobertura actual)"
       },
       "prices": {
-        "999999": "💲 Cualquier tarifa",
         "30000": "Hasta $30.000",
-        "40000": "Hasta $40.000"
+        "40000": "Hasta $40.000",
+        "999999": "💲 Cualquier tarifa"
       }
     },
     "quickCategories": {
@@ -147,6 +147,132 @@
       "title": "Reservas y Panel de Control",
       "hint": "Módulo reservado para el responsable de Reservas",
       "description": "Este módulo será implementado por el integrante asignado a Gestión de Reservas."
+    }
+  },
+  "auth": {
+    "common": {
+      "show": "Mostrar",
+      "hide": "Ocultar"
+    },
+    "roles": {
+      "owner": "Propietario",
+      "provider": "Proveedor"
+    },
+    "errors": {
+      "nameRequired": "Ingresa tu nombre.",
+      "emailRequired": "Ingresa tu correo electrónico.",
+      "emailInvalid": "Ingresa un correo electrónico válido.",
+      "phoneRequired": "Ingresa tu teléfono.",
+      "phoneInvalid": "Ingresa un teléfono válido.",
+      "passwordRequired": "Ingresa tu contraseña.",
+      "passwordWeak": "Mínimo 8 caracteres, una mayúscula y un número.",
+      "confirmRequired": "Confirma tu contraseña.",
+      "confirmMismatch": "Las contraseñas no coinciden.",
+      "termsRequired": "Debes aceptar los términos para continuar.",
+      "INVALID_CREDENTIALS": "⚠️ Credenciales incorrectas: verifica tu correo o contraseña.",
+      "ROLE_MISMATCH": "⚠️ Esta cuenta no corresponde al perfil seleccionado.",
+      "EMAIL_TAKEN": "⚠️ Este correo ya se encuentra registrado en PetCare. Puedes iniciar sesión o recuperar tu contraseña.",
+      "NETWORK": "⚠️ No pudimos conectar con el servidor. Verifica que JSON Server esté en ejecución.",
+      "UNKNOWN": "⚠️ Ocurrió un error inesperado. Inténtalo de nuevo."
+    },
+    "login": {
+      "tag": "Acceso a la Plataforma",
+      "title": "Inicio de Sesión",
+      "hint": "Ingresa a tu cuenta para gestionar citas y servicios",
+      "promo": {
+        "badge": "Plataforma verificada para mascotas",
+        "title": "Bienvenido de nuevo a PetCare",
+        "description": "Accede a tus reservas confirmadas, consulta las fichas de cuidado de tus mascotas o administra la agenda de tu negocio sin depender de llamadas ni chats dispersos.",
+        "quote": "\"Antes tardaba casi una hora buscando peluquerías en Instagram y esperando respuesta en WhatsApp. Ahora veo precios claros y agendo el baño de Luna en dos minutos.\"",
+        "author": "Laura Martínez (29 años)",
+        "authorSub": "Dueña de Luna (Golden Retriever)",
+        "perks": [
+          "✔ Reseñas 100% reales",
+          "✔ Horarios en vivo",
+          "✔ Soporte 24/7"
+        ]
+      },
+      "form": {
+        "title": "Iniciar sesión",
+        "subtitle": "Selecciona tu perfil para adaptar tu panel de entrada",
+        "noAccount": "¿No tienes cuenta? Regístrate",
+        "roles": {
+          "owner": {
+            "title": "Propietario",
+            "subtitle": "Busco servicios para mi mascota"
+          },
+          "provider": {
+            "title": "Proveedor",
+            "subtitle": "Administro mi negocio y agenda"
+          }
+        },
+        "emailLabel": "Correo electrónico registrado",
+        "emailPlaceholder": "ejemplo@correo.com",
+        "passwordLabel": "Contraseña",
+        "passwordPlaceholder": "Ingresa tu contraseña",
+        "forgot": "¿Olvidaste tu contraseña?",
+        "remember": "Mantener mi sesión iniciada en este dispositivo",
+        "submit": "Ingresar a PetCare",
+        "submitting": "Ingresando...",
+        "welcome": "✔ ¡Bienvenido, {{name}}! Redirigiendo..."
+      },
+      "recovery": {
+        "back": "← Volver al inicio de sesión",
+        "title": "Recuperar contraseña",
+        "subtitle": "Ingresa el correo asociado a tu cuenta. Te enviaremos un enlace temporal seguro válido por 15 minutos para restablecer tu clave.",
+        "emailLabel": "Correo electrónico",
+        "submit": "Enviar enlace de recuperación",
+        "sent": "✔ Hemos enviado el enlace de recuperación a tu correo. Revisa tu bandeja de entrada."
+      }
+    },
+    "register": {
+      "tag": "Registro de Usuarios",
+      "title": "Crear Cuenta en PetCare",
+      "hint": "Selecciona tu perfil para personalizar tu experiencia",
+      "intro": {
+        "pill": "Creación de cuenta en 1 minuto",
+        "title": "Únete a la comunidad PetCare",
+        "subtitle": "Elige cómo deseas usar la plataforma para configurar tu perfil inicial."
+      },
+      "types": {
+        "active": "Activo",
+        "owner": {
+          "title": "Soy Propietario de Mascota",
+          "description": "Quiero buscar veterinarias, peluquerías o paseadores, comparar precios y reservar citas en línea."
+        },
+        "provider": {
+          "title": "Soy Proveedor de Servicios",
+          "description": "Tengo una veterinaria, peluquería, guardería o servicio de paseo y quiero recibir reservas organizadas."
+        }
+      },
+      "form": {
+        "nameOwner": "Nombre completo del propietario",
+        "nameProvider": "Nombre comercial del proveedor o profesional",
+        "location": "Ciudad / Localidad principal",
+        "category": "Categoría principal del negocio",
+        "categories": {
+          "clinic": "Clínica Veterinaria",
+          "grooming": "Peluquería y Baño Canino/Felino",
+          "walker": "Paseador Profesional",
+          "daycare": "Guardería / Cuidado Temporal"
+        },
+        "address": "Dirección de atención o cobertura",
+        "addressPlaceholder": "Ej. Cra 13 # 54-20, Local 2",
+        "email": "Correo electrónico",
+        "emailPlaceholder": "tu.correo@ejemplo.com",
+        "phone": "Teléfono / WhatsApp de notificaciones",
+        "password": "Crear Contraseña",
+        "confirm": "Confirmar Contraseña",
+        "terms": "Acepto los términos de uso y la política de tratamiento de datos de PetCare.",
+        "submit": "Crear mi cuenta en PetCare →",
+        "submitting": "Creando cuenta...",
+        "success": "🎉 ¡Cuenta creada correctamente! Redirigiendo..."
+      },
+      "strength": {
+        "strong": "✔ Seguridad óptima: 8+ caracteres, mayúscula y número",
+        "medium": "⚠️ Seguridad media: agrega al menos una mayúscula y un número",
+        "weak": "✕ Contraseña débil: mínimo 8 caracteres"
+      }
     }
   }
 }

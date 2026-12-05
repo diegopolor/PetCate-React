@@ -91,7 +91,7 @@
       "badge": "🦮 Paseo Canino",
       "location": "Teusaquillo",
       "address": "Parque Simón Bolívar / Teusaquillo",
-      "rating": 5.0,
+      "rating": 5,
       "reviewsCount": 24,
       "basePrice": 20000,
       "hours": "Lunes a Sábado: 6:30 AM - 5:00 PM",
@@ -185,5 +185,29 @@
     "location": "Chapinero, Bogotá",
     "notifications": "Activas (24h antes)"
   },
-  "bookings": []
+  "bookings": [],
+  "users": [
+    {
+      "id": "1",
+      "role": "owner",
+      "name": "Laura Martínez",
+      "email": "laura.martinez@petcare.co",
+      "phone": "315 842 9102",
+      "location": "Chapinero, Bogotá",
+      "passwordHash": "d4c2fe113a03b5cf6919ea6aaeccce2cdb9a31a6039f8914221e683e313f11eb",
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "role": "provider",
+      "name": "Dr. Carlos Mendoza",
+      "email": "carlos.sanfrancisco@petcare.co",
+      "phone": "310 555 0102",
+      "location": "Usaquén, Bogotá",
+      "category": "Clínica Veterinaria",
+      "address": "Av. Cra 15 # 118-45, Usaquén",
+      "passwordHash": "d4c2fe113a03b5cf6919ea6aaeccce2cdb9a31a6039f8914221e683e313f11eb",
+      "createdAt": "2026-01-15T10:05:00.000Z"
+    }
+  ]
 }

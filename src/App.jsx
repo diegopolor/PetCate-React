@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AuthProvider } from './context/AuthContext';
 import { AppRouter } from './routes/AppRouter';
 
 /**
@@ -14,7 +15,11 @@ export function App() {
     document.title = t('meta.title');
   }, [i18n.language, i18n.resolvedLanguage, t]);
 
-  return <AppRouter />;
+  return (
+    <AuthProvider>
+      <AppRouter />
+    </AuthProvider>
+  );
 }
 
 export default App;

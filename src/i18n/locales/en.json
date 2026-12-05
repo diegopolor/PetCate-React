@@ -46,9 +46,9 @@
         "ZonaSinResultados": "Other areas (No current coverage)"
       },
       "prices": {
-        "999999": "💲 Any price",
         "30000": "Up to $30,000",
-        "40000": "Up to $40,000"
+        "40000": "Up to $40,000",
+        "999999": "💲 Any price"
       }
     },
     "quickCategories": {
@@ -255,5 +255,127 @@
     "Ficha activa": "Active profile",
     "Vacunas al día": "Vaccines up to date",
     "Control al día": "Checkups up to date"
+  },
+  "auth": {
+    "common": {
+      "show": "Show",
+      "hide": "Hide"
+    },
+    "roles": {
+      "owner": "Owner",
+      "provider": "Provider"
+    },
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "phoneRequired": "Enter your phone number.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "passwordRequired": "Enter your password.",
+      "passwordWeak": "At least 8 characters, one uppercase letter and one number.",
+      "confirmRequired": "Confirm your password.",
+      "confirmMismatch": "Passwords do not match.",
+      "termsRequired": "You must accept the terms to continue.",
+      "INVALID_CREDENTIALS": "⚠️ Incorrect credentials: check your email or password.",
+      "ROLE_MISMATCH": "⚠️ This account does not match the selected profile.",
+      "EMAIL_TAKEN": "⚠️ This email is already registered on PetCare. You can sign in or recover your password.",
+      "NETWORK": "⚠️ Could not reach the server. Make sure JSON Server is running.",
+      "UNKNOWN": "⚠️ An unexpected error occurred. Please try again."
+    },
+    "login": {
+      "tag": "Platform Access",
+      "title": "Sign In",
+      "hint": "Sign in to manage appointments and services",
+      "promo": {
+        "badge": "Verified platform for pets",
+        "title": "Welcome back to PetCare",
+        "description": "Access your confirmed bookings, check your pets' care records or manage your business schedule without relying on calls or scattered chats.",
+        "quote": "\"I used to spend almost an hour searching for groomers on Instagram and waiting for WhatsApp replies. Now I see clear prices and book Luna's bath in two minutes.\"",
+        "author": "Laura Martínez (29 years old)",
+        "authorSub": "Luna's owner (Golden Retriever)",
+        "perks": ["✔ 100% real reviews", "✔ Live schedules", "✔ 24/7 support"]
+      },
+      "form": {
+        "title": "Sign in",
+        "subtitle": "Select your profile to tailor your entry panel",
+        "noAccount": "Don't have an account? Sign up",
+        "roles": {
+          "owner": {
+            "title": "Owner",
+            "subtitle": "I'm looking for services for my pet"
+          },
+          "provider": {
+            "title": "Provider",
+            "subtitle": "I manage my business and schedule"
+          }
+        },
+        "emailLabel": "Registered email",
+        "emailPlaceholder": "example@email.com",
+        "passwordLabel": "Password",
+        "passwordPlaceholder": "Enter your password",
+        "forgot": "Forgot your password?",
+        "remember": "Keep me signed in on this device",
+        "submit": "Enter PetCare",
+        "submitting": "Signing in...",
+        "welcome": "✔ Welcome, {{name}}! Redirecting..."
+      },
+      "recovery": {
+        "back": "← Back to sign in",
+        "title": "Recover password",
+        "subtitle": "Enter the email linked to your account. We will send you a secure temporary link valid for 15 minutes to reset your password.",
+        "emailLabel": "Email",
+        "submit": "Send recovery link",
+        "sent": "✔ We sent the recovery link to your email. Check your inbox."
+      }
+    },
+    "register": {
+      "tag": "User Registration",
+      "title": "Create PetCare Account",
+      "hint": "Select your profile to personalize your experience",
+      "intro": {
+        "pill": "Account creation in 1 minute",
+        "title": "Join the PetCare community",
+        "subtitle": "Choose how you want to use the platform to set up your initial profile."
+      },
+      "types": {
+        "active": "Active",
+        "owner": {
+          "title": "I'm a Pet Owner",
+          "description": "I want to find vets, groomers or walkers, compare prices and book appointments online."
+        },
+        "provider": {
+          "title": "I'm a Service Provider",
+          "description": "I run a vet clinic, grooming salon, daycare or walking service and want to receive organized bookings."
+        }
+      },
+      "form": {
+        "nameOwner": "Owner's full name",
+        "nameProvider": "Provider or professional business name",
+        "location": "Main city / Neighborhood",
+        "category": "Main business category",
+        "categories": {
+          "clinic": "Veterinary Clinic",
+          "grooming": "Dog/Cat Grooming & Bath",
+          "walker": "Professional Walker",
+          "daycare": "Daycare / Temporary Care"
+        },
+        "address": "Service or coverage address",
+        "addressPlaceholder": "E.g. Cra 13 # 54-20, Unit 2",
+        "email": "Email",
+        "emailPlaceholder": "your.email@example.com",
+        "phone": "Phone / WhatsApp for notifications",
+        "password": "Create Password",
+        "confirm": "Confirm Password",
+        "terms": "I accept PetCare's terms of use and data processing policy.",
+        "submit": "Create my PetCare account →",
+        "submitting": "Creating account...",
+        "success": "🎉 Account created successfully! Redirecting..."
+      },
+      "strength": {
+        "strong": "✔ Great security: 8+ characters, uppercase and number",
+        "medium": "⚠️ Medium security: add at least one uppercase letter and one number",
+        "weak": "✕ Weak password: minimum 8 characters"
+      }
+    }
   }
 }
