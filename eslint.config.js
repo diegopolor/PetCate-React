@@ -9,29 +9,28 @@ export default [
   {
     ignores: ['dist', 'node_modules', 'coverage'],
   },
+  {
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
+  },
   js.configs.recommended,
   reactPlugin.configs.flat.recommended,
   reactPlugin.configs.flat['jsx-runtime'],
   reactHooks.configs.flat['recommended-latest'],
   reactRefresh.configs.vite,
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['src/**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
+      globals: globals.browser,
       parserOptions: {
         ecmaFeatures: {
           jsx: true,
         },
-      },
-    },
-    settings: {
-      react: {
-        version: 'detect',
       },
     },
     rules: {
@@ -45,6 +44,14 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    files: ['*.config.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: globals.node,
     },
   },
   eslintConfigPrettier,
