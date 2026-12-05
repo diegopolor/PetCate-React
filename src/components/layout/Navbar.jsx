@@ -12,6 +12,7 @@ export function Navbar({
   brand = APP_BRAND,
   navItems = NAV_ITEMS,
   sessionUser = null,
+  onLogout,
   showNavigation = true,
   showLanguageSwitcher = true,
 }) {
@@ -69,6 +70,15 @@ export function Navbar({
         <div className="flex items-center gap-3">
           {showLanguageSwitcher ? <LanguageSwitcher /> : null}
           <UserSessionBadge user={sessionUser} />
+          {sessionUser && onLogout ? (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="text-xs font-bold text-slate-600 hover:text-rose-600 bg-transparent border border-slate-300 rounded-xl px-3 py-1.5 cursor-pointer transition-colors"
+            >
+              {t('nav.logout')}
+            </button>
+          ) : null}
         </div>
       </div>
     </header>
