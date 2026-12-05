@@ -93,7 +93,7 @@ react/
 
 Al realizar un commit dentro de `react/`:
 
-1. **`pre-commit`** ejecuta `npx lint-staged` (aplicando `eslint --fix` y `prettier --write` a los archivos preparados) y valida el formato global con `npm run format:check`.
+1. **`pre-commit`** ejecuta `npx lint-staged` (aplicando `eslint --fix` y `prettier --write` a los archivos preparados), formatea el proyecto con `npm run format` y valida con `npm run format:check`.
 2. **`commit-msg`** valida el mensaje mediante `commitlint` siguiendo **Conventional Commits**.
 
 Ejemplos de commits válidos:
