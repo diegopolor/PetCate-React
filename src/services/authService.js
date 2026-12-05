@@ -1,10 +1,12 @@
 import { hashPassword } from '../utils/passwordHash';
+import { isValidRole } from '../utils/roles';
 import apiClient from './apiClient';
 
 export const AUTH_ERROR = {
   INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
   ROLE_MISMATCH: 'ROLE_MISMATCH',
   EMAIL_TAKEN: 'EMAIL_TAKEN',
+  INVALID_SESSION: 'INVALID_SESSION',
   NETWORK: 'NETWORK',
 };
 
@@ -19,7 +21,7 @@ export class AuthError extends Error {
 const normalizeEmail = email => email.trim().toLowerCase();
 
 const toSessionUser = ({ id, role, name, email, location }) => ({
-  id,
+  id: String(id),
   role,
   name,
   email,
@@ -36,7 +38,8 @@ const toSessionUser = ({ id, role, name, email, location }) => ({
 async function request(call) {
   try {
     return await call();
-  } catch {
+  } catch (error) {
+    if (error?.response?.status === 404) throw error;
     throw new AuthError(AUTH_ERROR.NETWORK);
   }
 }
@@ -51,6 +54,7 @@ async function findByEmail(email) {
 /**
  * Servicio de autenticación simulada sobre JSON Server.
  * Los componentes nunca dependen de Axios: solo de este contrato.
+ * El rol siempre proviene del registro del servidor, nunca del cliente.
  */
 export const authService = {
   async login({ email, password, role }) {
@@ -67,6 +71,7 @@ export const authService = {
   },
 
   async register({ password, ...profile }) {
+    if (!isValidRole(profile.role)) throw new AuthError('INVALID_ROLE');
     if (await findByEmail(profile.email)) {
       throw new AuthError(AUTH_ERROR.EMAIL_TAKEN);
     }
@@ -81,5 +86,27 @@ export const authService = {
     };
     const { data } = await request(() => apiClient.post('/users', newUser));
     return toSessionUser(data);
+  },
+
+  /**
+   * Reconstruye la sesión desde el servidor a partir del id persistido.
+   * Si el usuario no existe o su rol no es válido, la sesión es inválida.
+   */
+  async getSessionUser(userId) {
+    let user;
+    try {
+      ({ data: user } = await request(() =>
+        apiClient.get(`/users/${encodeURIComponent(userId)}`)
+      ));
+    } catch (error) {
+      if (error?.response?.status === 404) {
+        throw new AuthError(AUTH_ERROR.INVALID_SESSION);
+      }
+      throw error;
+    }
+    if (!isValidRole(user?.role)) {
+      throw new AuthError(AUTH_ERROR.INVALID_SESSION);
+    }
+    return toSessionUser(user);
   },
 };

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../../context/useAuth';
-import { useRedirectAfterDelay } from '../../../hooks/useRedirectAfterDelay';
-import { ROLE_HOME_ROUTE, getAuthErrorKey } from '../../../utils/authRoutes';
+import { getAuthErrorKey } from '../../../utils/authRoutes';
+import { ROLES } from '../../../utils/roles';
 import {
   getPasswordScore,
   runValidators,
@@ -14,7 +14,7 @@ import {
 import { LOCATION_OPTIONS, PROVIDER_CATEGORIES } from '../registerOptions';
 
 const INITIAL_VALUES = {
-  role: 'owner',
+  role: ROLES.OWNER,
   name: '',
   location: LOCATION_OPTIONS[0],
   category: PROVIDER_CATEGORIES[0].value,
@@ -42,7 +42,7 @@ const PROVIDER_FIELDS = ['category', 'address'];
 
 function buildPayload(values) {
   const fields =
-    values.role === 'provider'
+    values.role === ROLES.PROVIDER
       ? [...BASE_FIELDS, ...PROVIDER_FIELDS]
       : BASE_FIELDS;
   return Object.fromEntries(fields.map(field => [field, values[field]]));
@@ -56,10 +56,7 @@ export function useRegisterForm() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [submitErrorKey, setSubmitErrorKey] = useState(null);
-  const [redirectTo, setRedirectTo] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useRedirectAfterDelay(redirectTo);
 
   function setField(field, value) {
     setValues(prev => ({ ...prev, [field]: value }));
@@ -76,11 +73,9 @@ export function useRegisterForm() {
     setIsSubmitting(true);
     setSubmitErrorKey(null);
     try {
-      const user = await register(buildPayload(values));
-      setRedirectTo(ROLE_HOME_ROUTE[user.role] ?? '/');
+      await register(buildPayload(values));
     } catch (error) {
       setSubmitErrorKey(getAuthErrorKey(error));
-    } finally {
       setIsSubmitting(false);
     }
   }
@@ -90,7 +85,6 @@ export function useRegisterForm() {
     errors,
     passwordScore: getPasswordScore(values.password),
     submitErrorKey,
-    isSuccess: Boolean(redirectTo),
     isSubmitting,
     setField,
     handleSubmit,

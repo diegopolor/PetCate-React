@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../../context/useAuth';
-import { useRedirectAfterDelay } from '../../../hooks/useRedirectAfterDelay';
-import { ROLE_HOME_ROUTE, getAuthErrorKey } from '../../../utils/authRoutes';
+import { getAuthErrorKey } from '../../../utils/authRoutes';
+import { ROLES } from '../../../utils/roles';
 import {
   runValidators,
   validateEmail,
@@ -9,7 +9,7 @@ import {
 } from '../../../utils/validations';
 
 const INITIAL_VALUES = {
-  role: 'owner',
+  role: ROLES.OWNER,
   email: '',
   password: '',
   remember: true,
@@ -21,18 +21,15 @@ const SCHEMA = {
 };
 
 /**
- * Estado y envío del formulario de inicio de sesión.
+ * Estado y envío del formulario de inicio de sesión. Tras un login correcto
+ * la redirección la resuelve GuestRoute según el rol del usuario.
  */
 export function useLoginForm() {
   const { login } = useAuth();
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [submitErrorKey, setSubmitErrorKey] = useState(null);
-  const [welcomeName, setWelcomeName] = useState(null);
-  const [redirectTo, setRedirectTo] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useRedirectAfterDelay(redirectTo);
 
   function setField(field, value) {
     setValues(prev => ({ ...prev, [field]: value }));
@@ -49,12 +46,9 @@ export function useLoginForm() {
     setIsSubmitting(true);
     setSubmitErrorKey(null);
     try {
-      const user = await login(values);
-      setWelcomeName(user.name);
-      setRedirectTo(ROLE_HOME_ROUTE[user.role] ?? '/');
+      await login(values);
     } catch (error) {
       setSubmitErrorKey(getAuthErrorKey(error));
-    } finally {
       setIsSubmitting(false);
     }
   }
@@ -63,7 +57,6 @@ export function useLoginForm() {
     values,
     errors,
     submitErrorKey,
-    welcomeName,
     isSubmitting,
     setField,
     handleSubmit,

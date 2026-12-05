@@ -189,7 +189,7 @@
   "users": [
     {
       "id": "1",
-      "role": "owner",
+      "role": "propietario",
       "name": "Laura Martínez",
       "email": "laura.martinez@petcare.co",
       "phone": "315 842 9102",
@@ -199,7 +199,7 @@
     },
     {
       "id": "2",
-      "role": "provider",
+      "role": "proveedor",
       "name": "Dr. Carlos Mendoza",
       "email": "carlos.sanfrancisco@petcare.co",
       "phone": "310 555 0102",

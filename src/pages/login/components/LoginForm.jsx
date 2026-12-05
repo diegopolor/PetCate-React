@@ -20,7 +20,6 @@ export function LoginForm({ onForgotPassword }) {
     values,
     errors,
     submitErrorKey,
-    welcomeName,
     isSubmitting,
     setField,
     handleSubmit,
@@ -50,11 +49,6 @@ export function LoginForm({ onForgotPassword }) {
       />
 
       {submitErrorKey ? <Alert>{t(submitErrorKey)}</Alert> : null}
-      {welcomeName ? (
-        <Alert variant="success">
-          {t('auth.login.form.welcome', { name: welcomeName })}
-        </Alert>
-      ) : null}
 
       <form onSubmit={handleSubmit} noValidate>
         <FormField
@@ -111,11 +105,7 @@ export function LoginForm({ onForgotPassword }) {
           </label>
         </div>
 
-        <Button
-          type="submit"
-          variant="primaryBrand"
-          disabled={isSubmitting || Boolean(welcomeName)}
-        >
+        <Button type="submit" variant="primaryBrand" disabled={isSubmitting}>
           <span>
             {isSubmitting
               ? t('auth.login.form.submitting')

@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
+import { ROLES } from '../../../utils/roles';
 
 const ROLE_OPTIONS = [
-  { value: 'owner', icon: '🐕' },
-  { value: 'provider', icon: '🏥' },
+  { value: ROLES.OWNER, icon: '🐕' },
+  { value: ROLES.PROVIDER, icon: '🏥' },
 ];
 
 /**

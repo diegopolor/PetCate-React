@@ -15,7 +15,8 @@
     "bookingsFull": "Reservas y Servicios",
     "login": "Iniciar Sesión",
     "backToExplore": "← Volver a Explorar Servicios",
-    "languageAriaLabel": "Cambiar idioma"
+    "languageAriaLabel": "Cambiar idioma",
+    "logout": "Cerrar sesión"
   },
   "session": {
     "ownerRole": "Propietaria · Bogotá"
@@ -152,11 +153,12 @@
   "auth": {
     "common": {
       "show": "Mostrar",
-      "hide": "Ocultar"
+      "hide": "Ocultar",
+      "loading": "Verificando sesión..."
     },
     "roles": {
-      "owner": "Propietario",
-      "provider": "Proveedor"
+      "propietario": "Propietario",
+      "proveedor": "Proveedor"
     },
     "errors": {
       "nameRequired": "Ingresa tu nombre.",
@@ -173,7 +175,8 @@
       "ROLE_MISMATCH": "⚠️ Esta cuenta no corresponde al perfil seleccionado.",
       "EMAIL_TAKEN": "⚠️ Este correo ya se encuentra registrado en PetCare. Puedes iniciar sesión o recuperar tu contraseña.",
       "NETWORK": "⚠️ No pudimos conectar con el servidor. Verifica que JSON Server esté en ejecución.",
-      "UNKNOWN": "⚠️ Ocurrió un error inesperado. Inténtalo de nuevo."
+      "UNKNOWN": "⚠️ Ocurrió un error inesperado. Inténtalo de nuevo.",
+      "INVALID_SESSION": "⚠️ Tu sesión ya no es válida. Inicia sesión de nuevo."
     },
     "login": {
       "tag": "Acceso a la Plataforma",
@@ -197,11 +200,11 @@
         "subtitle": "Selecciona tu perfil para adaptar tu panel de entrada",
         "noAccount": "¿No tienes cuenta? Regístrate",
         "roles": {
-          "owner": {
+          "propietario": {
             "title": "Propietario",
             "subtitle": "Busco servicios para mi mascota"
           },
-          "provider": {
+          "proveedor": {
             "title": "Proveedor",
             "subtitle": "Administro mi negocio y agenda"
           }
@@ -213,8 +216,7 @@
         "forgot": "¿Olvidaste tu contraseña?",
         "remember": "Mantener mi sesión iniciada en este dispositivo",
         "submit": "Ingresar a PetCare",
-        "submitting": "Ingresando...",
-        "welcome": "✔ ¡Bienvenido, {{name}}! Redirigiendo..."
+        "submitting": "Ingresando..."
       },
       "recovery": {
         "back": "← Volver al inicio de sesión",
@@ -236,11 +238,11 @@
       },
       "types": {
         "active": "Activo",
-        "owner": {
+        "propietario": {
           "title": "Soy Propietario de Mascota",
           "description": "Quiero buscar veterinarias, peluquerías o paseadores, comparar precios y reservar citas en línea."
         },
-        "provider": {
+        "proveedor": {
           "title": "Soy Proveedor de Servicios",
           "description": "Tengo una veterinaria, peluquería, guardería o servicio de paseo y quiero recibir reservas organizadas."
         }
@@ -265,8 +267,7 @@
         "confirm": "Confirmar Contraseña",
         "terms": "Acepto los términos de uso y la política de tratamiento de datos de PetCare.",
         "submit": "Crear mi cuenta en PetCare →",
-        "submitting": "Creando cuenta...",
-        "success": "🎉 ¡Cuenta creada correctamente! Redirigiendo..."
+        "submitting": "Creando cuenta..."
       },
       "strength": {
         "strong": "✔ Seguridad óptima: 8+ caracteres, mayúscula y número",

@@ -15,7 +15,8 @@
     "bookingsFull": "Bookings & Services",
     "login": "Sign In",
     "backToExplore": "← Back to Explore Services",
-    "languageAriaLabel": "Switch language"
+    "languageAriaLabel": "Switch language",
+    "logout": "Sign out"
   },
   "session": {
     "ownerRole": "Owner · Bogotá"
@@ -259,11 +260,12 @@
   "auth": {
     "common": {
       "show": "Show",
-      "hide": "Hide"
+      "hide": "Hide",
+      "loading": "Checking session..."
     },
     "roles": {
-      "owner": "Owner",
-      "provider": "Provider"
+      "propietario": "Owner",
+      "proveedor": "Provider"
     },
     "errors": {
       "nameRequired": "Enter your name.",
@@ -280,7 +282,8 @@
       "ROLE_MISMATCH": "⚠️ This account does not match the selected profile.",
       "EMAIL_TAKEN": "⚠️ This email is already registered on PetCare. You can sign in or recover your password.",
       "NETWORK": "⚠️ Could not reach the server. Make sure JSON Server is running.",
-      "UNKNOWN": "⚠️ An unexpected error occurred. Please try again."
+      "UNKNOWN": "⚠️ An unexpected error occurred. Please try again.",
+      "INVALID_SESSION": "⚠️ Your session is no longer valid. Please sign in again."
     },
     "login": {
       "tag": "Platform Access",
@@ -300,11 +303,11 @@
         "subtitle": "Select your profile to tailor your entry panel",
         "noAccount": "Don't have an account? Sign up",
         "roles": {
-          "owner": {
+          "propietario": {
             "title": "Owner",
             "subtitle": "I'm looking for services for my pet"
           },
-          "provider": {
+          "proveedor": {
             "title": "Provider",
             "subtitle": "I manage my business and schedule"
           }
@@ -316,8 +319,7 @@
         "forgot": "Forgot your password?",
         "remember": "Keep me signed in on this device",
         "submit": "Enter PetCare",
-        "submitting": "Signing in...",
-        "welcome": "✔ Welcome, {{name}}! Redirecting..."
+        "submitting": "Signing in..."
       },
       "recovery": {
         "back": "← Back to sign in",
@@ -339,11 +341,11 @@
       },
       "types": {
         "active": "Active",
-        "owner": {
+        "propietario": {
           "title": "I'm a Pet Owner",
           "description": "I want to find vets, groomers or walkers, compare prices and book appointments online."
         },
-        "provider": {
+        "proveedor": {
           "title": "I'm a Service Provider",
           "description": "I run a vet clinic, grooming salon, daycare or walking service and want to receive organized bookings."
         }
@@ -368,8 +370,7 @@
         "confirm": "Confirm Password",
         "terms": "I accept PetCare's terms of use and data processing policy.",
         "submit": "Create my PetCare account →",
-        "submitting": "Creating account...",
-        "success": "🎉 Account created successfully! Redirecting..."
+        "submitting": "Creating account..."
       },
       "strength": {
         "strong": "✔ Great security: 8+ characters, uppercase and number",

@@ -3,6 +3,7 @@ import { Alert } from '../../../components/ui/Alert';
 import { Button } from '../../../components/ui/Button';
 import { FormField } from '../../../components/ui/FormField';
 import { SelectInput, TextInput } from '../../../components/ui/TextInput';
+import { ROLES } from '../../../utils/roles';
 import { useRegisterForm } from '../hooks/useRegisterForm';
 import { LOCATION_OPTIONS } from '../registerOptions';
 import { AccountTypeSelector } from './AccountTypeSelector';
@@ -21,7 +22,6 @@ export function RegisterForm() {
     errors,
     passwordScore,
     submitErrorKey,
-    isSuccess,
     isSubmitting,
     setField,
     handleSubmit,
@@ -33,7 +33,7 @@ export function RegisterForm() {
     hasError: Boolean(errors[field]),
     onChange: event => setField(field, event.target.value),
   });
-  const isProvider = values.role === 'provider';
+  const isProvider = values.role === ROLES.PROVIDER;
 
   return (
     <>
@@ -43,9 +43,6 @@ export function RegisterForm() {
       />
 
       {submitErrorKey ? <Alert>{t(submitErrorKey)}</Alert> : null}
-      {isSuccess ? (
-        <Alert variant="success">{t('auth.register.form.success')}</Alert>
-      ) : null}
 
       <form onSubmit={handleSubmit} noValidate>
         <div className={GRID_CLASSES}>
@@ -164,7 +161,7 @@ export function RegisterForm() {
             type="submit"
             variant="primaryCoral"
             className="w-full md:w-auto"
-            disabled={isSubmitting || isSuccess}
+            disabled={isSubmitting}
           >
             {isSubmitting
               ? t('auth.register.form.submitting')
