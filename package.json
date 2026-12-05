@@ -15,7 +15,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "server": "json-server --port 3001 db.json",
+    "server": "json-server --port 3001 server/db.json",
     "prepare": "husky"
   },
   "dependencies": {

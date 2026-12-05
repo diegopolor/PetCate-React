@@ -13,7 +13,7 @@ Aplicación web para la gestión y consulta de servicios relacionados con el cui
 5. [Scripts Disponibles](#scripts-disponibles)
 6. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
 7. [Rutas y Módulos](#rutas-y-módulos)
-8. [API REST Simulada (`db.json`)](#api-rest-simulada-dbjson)
+8. [API REST Simulada (`server/db.json`)](#api-rest-simulada-serverdbjson)
 9. [Internacionalización (i18n)](#internacionalización-i18n)
 10. [Sistema Visual y Tailwind CSS](#sistema-visual-y-tailwind-css)
 11. [Principios SOLID y Convenciones](#principios-solid-y-convenciones)
@@ -42,7 +42,7 @@ PetCare conecta propietarios de mascotas con proveedores verificados (veterinari
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **React Router DOM 7**
 - **i18next** + **react-i18next** + **i18next-browser-languagedetector** (Español `es` / Inglés `en`)
-- **Axios** + **JSON Server** (API REST simulada con `db.json`)
+- **Axios** + **JSON Server** (API REST simulada con `server/db.json`)
 - **ESLint 9** (Flat Config para React, Hooks y Refresh) + **Prettier 3**
 - **Husky 9**, **lint-staged** y **Commitlint** (`@commitlint/config-conventional`)
 
@@ -82,16 +82,16 @@ URLs por defecto:
 
 ## Scripts Disponibles
 
-| Script                 | Comando                           | Descripción                                                  |
-| ---------------------- | --------------------------------- | ------------------------------------------------------------ |
-| `npm run dev`          | `vite`                            | Inicia el servidor de desarrollo con HMR.                    |
-| `npm run server`       | `json-server --port 3001 db.json` | Levanta la API REST simulada en el puerto `3001`.            |
-| `npm run build`        | `vite build`                      | Compila la aplicación optimizada para producción en `dist/`. |
-| `npm run preview`      | `vite preview`                    | Previsualiza localmente el resultado de `dist/`.             |
-| `npm run lint`         | `eslint .`                        | Ejecuta ESLint sobre el proyecto.                            |
-| `npm run lint:fix`     | `eslint . --fix`                  | Corrige automáticamente reglas reparables de ESLint.         |
-| `npm run format`       | `prettier --write .`              | Formatea todos los archivos con Prettier.                    |
-| `npm run format:check` | `prettier --check .`              | Verifica el cumplimiento de formato Prettier sin modificar.  |
+| Script                 | Comando                                  | Descripción                                                  |
+| ---------------------- | ---------------------------------------- | ------------------------------------------------------------ |
+| `npm run dev`          | `vite`                                   | Inicia el servidor de desarrollo con HMR.                    |
+| `npm run server`       | `json-server --port 3001 server/db.json` | Levanta la API REST simulada en el puerto `3001`.            |
+| `npm run build`        | `vite build`                             | Compila la aplicación optimizada para producción en `dist/`. |
+| `npm run preview`      | `vite preview`                           | Previsualiza localmente el resultado de `dist/`.             |
+| `npm run lint`         | `eslint .`                               | Ejecuta ESLint sobre el proyecto.                            |
+| `npm run lint:fix`     | `eslint . --fix`                         | Corrige automáticamente reglas reparables de ESLint.         |
+| `npm run format`       | `prettier --write .`                     | Formatea todos los archivos con Prettier.                    |
+| `npm run format:check` | `prettier --check .`                     | Verifica el cumplimiento de formato Prettier sin modificar.  |
 
 ---
 
@@ -101,6 +101,8 @@ URLs por defecto:
 react/
 ├── public/
 │   └── favicon.svg
+├── server/
+│   └── db.json                         # Base de datos simulada para JSON Server
 ├── src/
 │   ├── assets/
 │   ├── components/
@@ -168,7 +170,6 @@ react/
 ├── .prettierignore
 ├── .prettierrc
 ├── commitlint.config.js
-├── db.json                             # Base de datos simulada para JSON Server
 ├── eslint.config.js                    # Configuración ESLint v9 Flat Config
 ├── index.html
 ├── package.json
@@ -202,22 +203,22 @@ El enrutamiento se gestiona en `src/routes/AppRouter.jsx` dentro de `MainLayout`
 - **Info (`InfoPage`):**
   - Tarjeta de perfil del titular (`OwnerProfileCard`) con estado de verificación y datos de contacto.
   - Listado dinámico de fichas de mascotas (`PetCard`) con notas de comportamiento visibles para el proveedor.
-  - Formulario desplegable (`NewPetForm`) para registrar nuevas mascotas, persistiendo en `db.json` cuando JSON Server está activo.
+  - Formulario desplegable (`NewPetForm`) para registrar nuevas mascotas, persistiendo en `server/db.json` cuando JSON Server está activo.
 
 ---
 
-## API REST Simulada (`db.json`)
+## API REST Simulada (`server/db.json`)
 
 Endpoints disponibles al ejecutar `npm run server`:
 
-| Método | Endpoint         | Descripción                                       |
-| ------ | ---------------- | ------------------------------------------------- |
-| `GET`  | `/providers`     | Obtiene el catálogo completo de proveedores.      |
-| `GET`  | `/providers/:id` | Obtiene el detalle de un proveedor específico.    |
-| `GET`  | `/pets`          | Lista las mascotas registradas.                   |
-| `POST` | `/pets`          | Registra una nueva ficha de mascota en `db.json`. |
-| `GET`  | `/ownerProfile`  | Obtiene los datos del perfil del propietario.     |
-| `GET`  | `/bookings`      | Colección base reservada para el módulo de citas. |
+| Método | Endpoint         | Descripción                                              |
+| ------ | ---------------- | -------------------------------------------------------- |
+| `GET`  | `/providers`     | Obtiene el catálogo completo de proveedores.             |
+| `GET`  | `/providers/:id` | Obtiene el detalle de un proveedor específico.           |
+| `GET`  | `/pets`          | Lista las mascotas registradas.                          |
+| `POST` | `/pets`          | Registra una nueva ficha de mascota en `server/db.json`. |
+| `GET`  | `/ownerProfile`  | Obtiene los datos del perfil del propietario.            |
+| `GET`  | `/bookings`      | Colección base reservada para el módulo de citas.        |
 
 ---
 
