@@ -1,11 +1,13 @@
+import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router-dom';
 import {
   APP_BRAND,
   DEFAULT_SESSION_USER,
   NAV_ITEMS,
 } from '../../utils/constants';
-import { Badge } from '../ui/Badge';
+import { LanguageSwitcher } from '../common/LanguageSwitcher';
 import { UserSessionBadge } from '../common/UserSessionBadge';
+import { Badge } from '../ui/Badge';
 
 /**
  * Barra de navegación principal de PetCare, configurable mediante props.
@@ -15,7 +17,11 @@ export function Navbar({
   navItems = NAV_ITEMS,
   sessionUser = DEFAULT_SESSION_USER,
   showNavigation = true,
+  showLanguageSwitcher = true,
 }) {
+  const { t } = useTranslation();
+  const slogan = brand.sloganKey ? t(brand.sloganKey) : brand.slogan;
+
   return (
     <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
       <div className="max-w-[1280px] mx-auto px-4 py-3 md:px-6 flex flex-wrap items-center justify-between gap-3 md:gap-4">
@@ -31,9 +37,9 @@ export function Navbar({
               </span>
               {brand.tag ? <Badge variant="brandTag">{brand.tag}</Badge> : null}
             </div>
-            {brand.slogan ? (
+            {slogan ? (
               <p className="hidden md:block text-[11px] text-slate-500">
-                {brand.slogan}
+                {slogan}
               </p>
             ) : null}
           </div>
@@ -41,7 +47,7 @@ export function Navbar({
 
         {showNavigation && navItems.length > 0 ? (
           <nav
-            aria-label="Navegación principal"
+            aria-label={t('nav.ariaLabel')}
             className="w-full md:w-auto order-3 md:order-none mt-1 md:mt-0 flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl overflow-x-auto max-w-full"
           >
             {navItems.map(item => (
@@ -58,13 +64,16 @@ export function Navbar({
                 }
               >
                 {item.icon ? <span>{item.icon}</span> : null}
-                <span>{item.label}</span>
+                <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
               </NavLink>
             ))}
           </nav>
         ) : null}
 
-        <UserSessionBadge user={sessionUser} />
+        <div className="flex items-center gap-3">
+          {showLanguageSwitcher ? <LanguageSwitcher /> : null}
+          <UserSessionBadge user={sessionUser} />
+        </div>
       </div>
     </header>
   );

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { QUICK_CATEGORIES } from '../../../utils/constants';
 
 /**
@@ -9,14 +10,16 @@ export function QuickCategoryBar({
   totalCount,
   resultsCount,
 }) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 overflow-x-auto pb-1 w-full">
       <div className="flex items-center gap-2 flex-nowrap overflow-x-auto pb-1 sm:pb-0">
         {QUICK_CATEGORIES.map(category => {
           const isActive = selectedCategory === category.value;
           const label = category.showCount
-            ? `${category.label} (${totalCount})`
-            : category.label;
+            ? t(category.labelKey, { count: totalCount })
+            : t(category.labelKey);
 
           return (
             <button
@@ -36,7 +39,7 @@ export function QuickCategoryBar({
       </div>
 
       <span className="text-xs font-bold text-slate-500 whitespace-nowrap">
-        Mostrando {resultsCount} proveedor(es) verificado(s)
+        {t('home.resultsCounter', { count: resultsCount })}
       </span>
     </div>
   );

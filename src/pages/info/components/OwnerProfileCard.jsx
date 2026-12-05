@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
 
@@ -5,17 +6,29 @@ import { Card } from '../../../components/ui/Card';
  * Tarjeta con los datos de la cuenta del propietario.
  */
 export function OwnerProfileCard({ profile }) {
+  const { t } = useTranslation();
+
   const infoRows = [
-    { label: 'Correo:', value: profile.email, highlight: false },
-    { label: 'Teléfono / WhatsApp:', value: profile.phone, highlight: false },
     {
-      label: 'Ubicación predeterminada:',
+      label: t('info.profile.emailLabel'),
+      value: profile.email,
+      highlight: false,
+    },
+    {
+      label: t('info.profile.phoneLabel'),
+      value: profile.phone,
+      highlight: false,
+    },
+    {
+      label: t('info.profile.locationLabel'),
       value: profile.location,
       highlight: false,
     },
     {
-      label: 'Notificaciones por email:',
-      value: profile.notifications,
+      label: t('info.profile.notificationsLabel'),
+      value: t('ownerData.notifications', {
+        defaultValue: profile.notifications,
+      }),
       highlight: true,
     },
   ];
@@ -28,12 +41,16 @@ export function OwnerProfileCard({ profile }) {
         </div>
         <div>
           {profile.verified ? (
-            <Badge variant="emeraldSoft">Cuenta Verificada</Badge>
+            <Badge variant="emeraldSoft">
+              {t('info.profile.verifiedBadge')}
+            </Badge>
           ) : null}
           <h3 className="text-lg font-extrabold text-slate-900 mt-0.5">
             {profile.name}
           </h3>
-          <p className="text-xs text-slate-500">{profile.subtitle}</p>
+          <p className="text-xs text-slate-500">
+            {t('ownerData.subtitle', { defaultValue: profile.subtitle })}
+          </p>
         </div>
       </div>
 

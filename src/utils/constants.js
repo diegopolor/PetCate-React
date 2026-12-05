@@ -2,28 +2,27 @@ export const APP_BRAND = {
   name: 'Pet',
   highlight: 'Care',
   tag: 'MVP',
-  slogan: 'Cuidado confiable y reservas sin fricción',
-  footerDescription:
-    'Plataforma de servicios y bienestar para mascotas · Bogotá (2026)',
+  sloganKey: 'brand.slogan',
+  footerDescriptionKey: 'brand.footerDescription',
 };
 
 export const NAV_ITEMS = [
-  { to: '/', label: 'Explorar', icon: '🔍', end: true },
-  { to: '/info', label: 'Mis Mascotas', icon: '🐾', end: false },
-  { to: '/bookings', label: 'Reservas', icon: '📅', end: false },
-  { to: '/login', label: 'Iniciar Sesión', icon: '🔐', end: false },
+  { to: '/', labelKey: 'nav.explore', icon: '🔍', end: true },
+  { to: '/info', labelKey: 'nav.info', icon: '🐾', end: false },
+  { to: '/bookings', labelKey: 'nav.bookings', icon: '📅', end: false },
+  { to: '/login', labelKey: 'nav.login', icon: '🔐', end: false },
 ];
 
 export const FOOTER_LINKS = [
-  { to: '/', label: 'Explorar' },
-  { to: '/info', label: 'Mis Mascotas' },
-  { to: '/bookings', label: 'Reservas y Servicios' },
-  { to: '/login', label: 'Iniciar Sesión' },
+  { to: '/', labelKey: 'nav.explore' },
+  { to: '/info', labelKey: 'nav.info' },
+  { to: '/bookings', labelKey: 'nav.bookingsFull' },
+  { to: '/login', labelKey: 'nav.login' },
 ];
 
 export const DEFAULT_SESSION_USER = {
   name: 'Laura Martínez',
-  role: 'Propietaria · Bogotá',
+  roleKey: 'session.ownerRole',
   initials: 'LM',
 };
 
@@ -40,52 +39,55 @@ export const DEFAULT_OWNER_PROFILE = {
 };
 
 export const SERVICE_CATEGORY_OPTIONS = [
-  { value: 'ALL', label: '🌟 Todos los servicios' },
-  { value: 'Peluquería', label: '✂️ Peluquería y Baño' },
-  { value: 'Veterinaria', label: '🩺 Atención Veterinaria' },
-  { value: 'Paseo', label: '🦮 Paseo Canino' },
-  { value: 'Guardería', label: '🏡 Cuidado Temporal / Guardería' },
+  { value: 'ALL', labelKey: 'home.search.categories.ALL' },
+  { value: 'Peluquería', labelKey: 'home.search.categories.Peluquería' },
+  { value: 'Veterinaria', labelKey: 'home.search.categories.Veterinaria' },
+  { value: 'Paseo', labelKey: 'home.search.categories.Paseo' },
+  { value: 'Guardería', labelKey: 'home.search.categories.Guardería' },
 ];
 
 export const QUICK_CATEGORIES = [
-  { value: 'ALL', label: 'Todos', showCount: true },
-  { value: 'Peluquería', label: '✂️ Peluquería y Baño' },
-  { value: 'Veterinaria', label: '🩺 Veterinaria' },
-  { value: 'Paseo', label: '🦮 Paseos' },
-  { value: 'Guardería', label: '🏡 Cuidado Temporal' },
+  { value: 'ALL', labelKey: 'home.quickCategories.ALL', showCount: true },
+  { value: 'Peluquería', labelKey: 'home.quickCategories.Peluquería' },
+  { value: 'Veterinaria', labelKey: 'home.quickCategories.Veterinaria' },
+  { value: 'Paseo', labelKey: 'home.quickCategories.Paseo' },
+  { value: 'Guardería', labelKey: 'home.quickCategories.Guardería' },
 ];
 
 export const LOCATION_OPTIONS = [
-  { value: 'ALL', label: '📍 Todas las zonas (Bogotá)' },
-  { value: 'Chapinero', label: 'Chapinero' },
-  { value: 'Usaquén', label: 'Usaquén' },
-  { value: 'Teusaquillo', label: 'Teusaquillo' },
+  { value: 'ALL', labelKey: 'home.search.locations.ALL' },
+  { value: 'Chapinero', labelKey: 'home.search.locations.Chapinero' },
+  { value: 'Usaquén', labelKey: 'home.search.locations.Usaquén' },
+  { value: 'Teusaquillo', labelKey: 'home.search.locations.Teusaquillo' },
   {
     value: 'ZonaSinResultados',
-    label: 'Otras zonas (Sin cobertura actual)',
+    labelKey: 'home.search.locations.ZonaSinResultados',
   },
 ];
 
 export const MAX_PRICE_UNLIMITED = 999999;
 
 export const PRICE_OPTIONS = [
-  { value: String(MAX_PRICE_UNLIMITED), label: '💲 Cualquier tarifa' },
-  { value: '30000', label: 'Hasta $30.000' },
-  { value: '40000', label: 'Hasta $40.000' },
+  {
+    value: String(MAX_PRICE_UNLIMITED),
+    labelKey: 'home.search.prices.999999',
+  },
+  { value: '30000', labelKey: 'home.search.prices.30000' },
+  { value: '40000', labelKey: 'home.search.prices.40000' },
 ];
 
 export const PET_SIZE_OPTIONS = [
   {
     value: 'Pequeño (menos de 10 kg)',
-    label: 'Pequeño (menos de 10 kg)',
+    labelKey: 'info.form.sizes.small',
   },
   {
     value: 'Mediano (10 a 25 kg)',
-    label: 'Mediano (10 a 25 kg)',
+    labelKey: 'info.form.sizes.medium',
   },
   {
     value: 'Grande (más de 25 kg)',
-    label: 'Grande (más de 25 kg)',
+    labelKey: 'info.form.sizes.large',
   },
 ];
 

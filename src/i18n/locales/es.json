@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "PetCare — Cuidado confiable y reservas sin fricción"
+  },
+  "brand": {
+    "slogan": "Cuidado confiable y reservas sin fricción",
+    "footerDescription": "Plataforma de servicios y bienestar para mascotas · Bogotá (2026)"
+  },
+  "nav": {
+    "ariaLabel": "Navegación principal",
+    "footerAriaLabel": "Enlaces del pie de página",
+    "explore": "Explorar",
+    "info": "Mis Mascotas",
+    "bookings": "Reservas",
+    "bookingsFull": "Reservas y Servicios",
+    "login": "Iniciar Sesión",
+    "backToExplore": "← Volver a Explorar Servicios",
+    "languageAriaLabel": "Cambiar idioma"
+  },
+  "session": {
+    "ownerRole": "Propietaria · Bogotá"
+  },
+  "home": {
+    "hero": {
+      "tag": "🐾 Servicios Verificados para Mascotas",
+      "title": "Encuentra el mejor cuidado para tu mascota en un solo lugar",
+      "description": "Compara veterinarias, peluquerías, paseadores y guarderías con precios claros, horarios actualizados y opiniones verificadas."
+    },
+    "search": {
+      "serviceLabel": "Tipo de servicio",
+      "locationLabel": "Ubicación o localidad",
+      "priceLabel": "Precio máx.",
+      "submitButton": "Buscar",
+      "categories": {
+        "ALL": "🌟 Todos los servicios",
+        "Peluquería": "✂️ Peluquería y Baño",
+        "Veterinaria": "🩺 Atención Veterinaria",
+        "Paseo": "🦮 Paseo Canino",
+        "Guardería": "🏡 Cuidado Temporal / Guardería"
+      },
+      "locations": {
+        "ALL": "📍 Todas las zonas (Bogotá)",
+        "Chapinero": "Chapinero",
+        "Usaquén": "Usaquén",
+        "Teusaquillo": "Teusaquillo",
+        "ZonaSinResultados": "Otras zonas (Sin cobertura actual)"
+      },
+      "prices": {
+        "999999": "💲 Cualquier tarifa",
+        "30000": "Hasta $30.000",
+        "40000": "Hasta $40.000"
+      }
+    },
+    "quickCategories": {
+      "ALL": "Todos ({{count}})",
+      "Peluquería": "✂️ Peluquería y Baño",
+      "Veterinaria": "🩺 Veterinaria",
+      "Paseo": "🦮 Paseos",
+      "Guardería": "🏡 Cuidado Temporal"
+    },
+    "resultsCounter": "Mostrando {{count}} proveedor(es) verificado(s)",
+    "provider": {
+      "badges": {
+        "Peluquería": "✂️ Peluquería y Baño",
+        "Veterinaria": "🩺 Atención Veterinaria",
+        "Paseo": "🦮 Paseo Canino",
+        "Guardería": "🏡 Cuidado Temporal"
+      },
+      "reviews": "★ {{rating}} ({{count}} opiniones)",
+      "verified": "✔ Proveedor Verificado",
+      "priceLabel": "Tarifa desde",
+      "viewProfile": "Ver perfil y precios",
+      "bookNow": "Reservar ahora →"
+    },
+    "empty": {
+      "title": "No encontramos servicios disponibles con estos criterios en tu zona",
+      "description": "Intenta ampliar la ubicación de búsqueda o restablecer los filtros de tarifa para ver los proveedores mejor calificados cerca de ti.",
+      "resetButton": "Restablecer filtros y ver todos los proveedores"
+    },
+    "modal": {
+      "closeAriaLabel": "Cerrar detalle del proveedor",
+      "meta": "📍 {{address}} · ★ {{rating}} ({{count}} reseñas verificadas)",
+      "servicesTitle": "Servicios Ofrecidos y Tarifas",
+      "duration": "Duración aprox: {{duration}}",
+      "hoursTitle": "🕒 Horarios de Atención",
+      "verifiedTitle": "🛡️ Reseñas Verificadas",
+      "verifiedDescription": "Solo propietarios que completaron una reserva real en PetCare pueden calificar a este proveedor.",
+      "reviewsTitle": "Opiniones de clientes recientes",
+      "keepExploring": "Seguir explorando",
+      "bookWithProvider": "📅 Reservar servicio con este proveedor →"
+    }
+  },
+  "info": {
+    "header": {
+      "tag": "Mi Cuenta",
+      "title": "Mis Mascotas y Perfil",
+      "description": "Registra el tamaño, comportamiento y antecedentes de tus mascotas para que el proveedor las conozca antes de la cita.",
+      "addButton": "Registrar Nueva Mascota"
+    },
+    "form": {
+      "title": "Nueva Ficha de Mascota",
+      "cancel": "Cancelar ✕",
+      "nameLabel": "Nombre de la mascota",
+      "namePlaceholder": "Ej. Toby",
+      "breedLabel": "Especie y Raza",
+      "breedPlaceholder": "Ej. Perro · Beagle",
+      "sizeLabel": "Edad y Tamaño",
+      "sizes": {
+        "small": "Pequeño (menos de 10 kg)",
+        "medium": "Mediano (10 a 25 kg)",
+        "large": "Grande (más de 25 kg)"
+      },
+      "notesLabel": "Comportamiento, rutinas o antecedentes médicos",
+      "notesPlaceholder": "Ej. Alérgico al pollo, sociable con otros perros, nerviosa al cortarle las uñas.",
+      "submit": "Guardar Mascota",
+      "submitting": "Guardando..."
+    },
+    "profile": {
+      "verifiedBadge": "Cuenta Verificada",
+      "emailLabel": "Correo:",
+      "phoneLabel": "Teléfono / WhatsApp:",
+      "locationLabel": "Ubicación predeterminada:",
+      "notificationsLabel": "Notificaciones por email:"
+    },
+    "pet": {
+      "notesTitle": "📋 Ficha visible para el proveedor:",
+      "idLabel": "ID Mascota #{{id}}",
+      "bookAppointment": "📅 Agendarle cita →",
+      "activeStatus": "Ficha activa"
+    }
+  },
+  "placeholders": {
+    "login": {
+      "tag": "Acceso a la Plataforma",
+      "title": "Inicio de Sesión",
+      "hint": "Módulo reservado para el responsable de Autenticación",
+      "description": "Este módulo será implementado por el integrante asignado a Autenticación."
+    },
+    "register": {
+      "tag": "Registro de Usuarios",
+      "title": "Crear Cuenta en PetCare",
+      "hint": "Módulo reservado para el responsable de Autenticación",
+      "description": "Este módulo será implementado por el integrante asignado a Registro y Autenticación."
+    },
+    "bookings": {
+      "tag": "Servicios y Citas",
+      "title": "Reservas y Panel de Control",
+      "hint": "Módulo reservado para el responsable de Reservas",
+      "description": "Este módulo será implementado por el integrante asignado a Gestión de Reservas."
+    }
+  }
+}

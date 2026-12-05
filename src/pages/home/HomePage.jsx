@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -12,6 +13,7 @@ import { QuickCategoryBar } from './components/QuickCategoryBar';
  * Página principal de exploración y comparación de servicios PetCare.
  */
 export function HomePage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const {
     filteredProviders,
@@ -63,15 +65,15 @@ export function HomePage() {
       ) : (
         <EmptyState
           icon="🔎"
-          title="No encontramos servicios disponibles con estos criterios en tu zona"
-          description="Intenta ampliar la ubicación de búsqueda o restablecer los filtros de tarifa para ver los proveedores mejor calificados cerca de ti."
+          title={t('home.empty.title')}
+          description={t('home.empty.description')}
           action={
             <Button
               variant="cardPrimary"
               className="px-6 py-3 text-sm"
               onClick={resetFilters}
             >
-              Restablecer filtros y ver todos los proveedores
+              {t('home.empty.resetButton')}
             </Button>
           }
         />

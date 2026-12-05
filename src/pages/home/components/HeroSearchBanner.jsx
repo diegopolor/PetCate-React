@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import {
   LOCATION_OPTIONS,
   PRICE_OPTIONS,
@@ -8,6 +9,8 @@ import {
  * Hero banner principal de PetCare con caja de búsqueda multidimensional.
  */
 export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
+  const { t } = useTranslation();
+
   function handleSubmit(event) {
     event.preventDefault();
     if (onSearch) onSearch();
@@ -17,14 +20,13 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
     <div className="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 rounded-3xl p-6 md:p-10 text-white shadow-lg mb-8 relative overflow-hidden">
       <div className="max-w-3xl relative z-10">
         <span className="inline-block bg-white/15 backdrop-blur-xs text-brand-100 text-xs font-bold px-3 py-1 rounded-full mb-3">
-          🐾 Servicios Verificados para Mascotas
+          {t('home.hero.tag')}
         </span>
         <h1 className="text-[1.75rem] md:text-4xl font-extrabold tracking-tight leading-tight">
-          Encuentra el mejor cuidado para tu mascota en un solo lugar
+          {t('home.hero.title')}
         </h1>
         <p className="text-brand-100 text-base mt-2">
-          Compara veterinarias, peluquerías, paseadores y guarderías con precios
-          claros, horarios actualizados y opiniones verificadas.
+          {t('home.hero.description')}
         </p>
       </div>
 
@@ -37,7 +39,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
             htmlFor="filter-category"
             className="block text-[10px] font-bold uppercase text-slate-400 px-2"
           >
-            Tipo de servicio
+            {t('home.search.serviceLabel')}
           </label>
           <select
             id="filter-category"
@@ -47,7 +49,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
           >
             {SERVICE_CATEGORY_OPTIONS.map(option => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {t(option.labelKey)}
               </option>
             ))}
           </select>
@@ -58,7 +60,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
             htmlFor="filter-location"
             className="block text-[10px] font-bold uppercase text-slate-400 px-2"
           >
-            Ubicación o localidad
+            {t('home.search.locationLabel')}
           </label>
           <select
             id="filter-location"
@@ -68,7 +70,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
           >
             {LOCATION_OPTIONS.map(option => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {t(option.labelKey)}
               </option>
             ))}
           </select>
@@ -79,7 +81,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
             htmlFor="filter-price"
             className="block text-[10px] font-bold uppercase text-slate-400 px-2"
           >
-            Precio máx.
+            {t('home.search.priceLabel')}
           </label>
           <select
             id="filter-price"
@@ -89,7 +91,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
           >
             {PRICE_OPTIONS.map(option => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {t(option.labelKey)}
               </option>
             ))}
           </select>
@@ -100,7 +102,7 @@ export function HeroSearchBanner({ filters, onFilterChange, onSearch }) {
             type="submit"
             className="w-full h-full p-3 bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm rounded-xl border-0 shadow-md cursor-pointer flex items-center justify-center gap-1.5 transition-colors"
           >
-            <span>🔍</span> Buscar
+            <span>🔍</span> {t('home.search.submitButton')}
           </button>
         </div>
       </form>

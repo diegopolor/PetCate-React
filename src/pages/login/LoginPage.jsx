@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ModuleHeader } from '../../components/common/ModuleHeader';
 import { Card } from '../../components/ui/Card';
@@ -6,23 +7,24 @@ import { Card } from '../../components/ui/Card';
  * Vista base reservada para el módulo de inicio de sesión (asignado al equipo).
  */
 export function LoginPage() {
+  const { t } = useTranslation();
+
   return (
     <section className="animate-fade-in">
       <ModuleHeader
-        tag="Acceso a la Plataforma"
-        title="Inicio de Sesión"
-        hint="Módulo reservado para el responsable de Autenticación"
+        tag={t('placeholders.login.tag')}
+        title={t('placeholders.login.title')}
+        hint={t('placeholders.login.hint')}
       />
       <Card className="p-8 text-center">
         <p className="text-sm text-slate-600 mb-4">
-          Este módulo será implementado por el integrante asignado a
-          Autenticación.
+          {t('placeholders.login.description')}
         </p>
         <Link
           to="/"
           className="text-xs font-bold text-brand-600 hover:text-brand-700 underline"
         >
-          ← Volver a Explorar Servicios
+          {t('nav.backToExplore')}
         </Link>
       </Card>
     </section>

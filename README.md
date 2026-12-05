@@ -8,6 +8,7 @@ Aplicación web para la gestión y consulta de servicios relacionados con el cui
 - **JavaScript (ES6+)**
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **React Router DOM**
+- **i18next** + **react-i18next** (Internacionalización ES / EN)
 - **Axios** + **JSON Server** (API REST simulada con `db.json`)
 - **ESLint** (Flat Config para React y Hooks) + **Prettier**
 - **Husky**, **lint-staged** y **Commitlint** (Conventional Commits)
@@ -66,6 +67,7 @@ react/
 │   │   └── ui/              # Button, Badge, Card, Modal, EmptyState
 │   ├── context/
 │   ├── hooks/               # useProviders, usePets
+│   ├── i18n/                # Configuración i18next y diccionarios (es.json, en.json)
 │   ├── pages/
 │   │   ├── bookings/        # Reservado para módulo de Reservas
 │   │   ├── home/            # Página Home y sus subcomponentes
@@ -149,6 +151,7 @@ react/
 │   │   └── ui/              # Button, Badge, Card, Modal, EmptyState
 │   ├── context/
 │   ├── hooks/               # useProviders, usePets
+│   ├── i18n/                # Configuración i18next y diccionarios (es.json, en.json)
 │   ├── pages/
 │   │   ├── bookings/        # Reservado para módulo de Reservas
 │   │   ├── home/            # Página Home y sus subcomponentes

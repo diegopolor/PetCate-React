@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { ModuleHeader } from '../../components/common/ModuleHeader';
 import { Button } from '../../components/ui/Button';
 import { usePets } from '../../hooks/usePets';
@@ -9,6 +10,7 @@ import { PetCard } from './components/PetCard';
  * Página de gestión de perfil del propietario y fichas de mascotas.
  */
 export function InfoPage() {
+  const { t } = useTranslation();
   const {
     pets,
     ownerProfile,
@@ -24,16 +26,16 @@ export function InfoPage() {
     <section className="animate-fade-in">
       <ModuleHeader
         padded
-        tag="Mi Cuenta"
-        title="Mis Mascotas y Perfil"
-        description="Registra el tamaño, comportamiento y antecedentes de tus mascotas para que el proveedor las conozca antes de la cita."
+        tag={t('info.header.tag')}
+        title={t('info.header.title')}
+        description={t('info.header.description')}
         action={
           <Button
             variant="cardPrimary"
             onClick={toggleForm}
             className="px-5 py-3 text-[13px] gap-2"
           >
-            <span>＋</span> Registrar Nueva Mascota
+            <span>＋</span> {t('info.header.addButton')}
           </Button>
         }
       />

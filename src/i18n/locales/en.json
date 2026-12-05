@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "title": "PetCare — Trusted care and frictionless bookings"
+  },
+  "brand": {
+    "slogan": "Trusted care and frictionless bookings",
+    "footerDescription": "Pet care services and wellness platform · Bogotá (2026)"
+  },
+  "nav": {
+    "ariaLabel": "Main navigation",
+    "footerAriaLabel": "Footer links",
+    "explore": "Explore",
+    "info": "My Pets",
+    "bookings": "Bookings",
+    "bookingsFull": "Bookings & Services",
+    "login": "Sign In",
+    "backToExplore": "← Back to Explore Services",
+    "languageAriaLabel": "Switch language"
+  },
+  "session": {
+    "ownerRole": "Owner · Bogotá"
+  },
+  "home": {
+    "hero": {
+      "tag": "🐾 Verified Pet Care Services",
+      "title": "Find the best care for your pet in one place",
+      "description": "Compare vet clinics, grooming salons, dog walkers, and daycares with transparent pricing, updated schedules, and verified reviews."
+    },
+    "search": {
+      "serviceLabel": "Service type",
+      "locationLabel": "Location or area",
+      "priceLabel": "Max price",
+      "submitButton": "Search",
+      "categories": {
+        "ALL": "🌟 All services",
+        "Peluquería": "✂️ Grooming & Bath",
+        "Veterinaria": "🩺 Veterinary Care",
+        "Paseo": "🦮 Dog Walking",
+        "Guardería": "🏡 Boarding / Daycare"
+      },
+      "locations": {
+        "ALL": "📍 All areas (Bogotá)",
+        "Chapinero": "Chapinero",
+        "Usaquén": "Usaquén",
+        "Teusaquillo": "Teusaquillo",
+        "ZonaSinResultados": "Other areas (No current coverage)"
+      },
+      "prices": {
+        "999999": "💲 Any price",
+        "30000": "Up to $30,000",
+        "40000": "Up to $40,000"
+      }
+    },
+    "quickCategories": {
+      "ALL": "All ({{count}})",
+      "Peluquería": "✂️ Grooming & Bath",
+      "Veterinaria": "🩺 Veterinary",
+      "Paseo": "🦮 Walks",
+      "Guardería": "🏡 Daycare"
+    },
+    "resultsCounter": "Showing {{count}} verified provider(s)",
+    "provider": {
+      "badges": {
+        "Peluquería": "✂️ Grooming & Bath",
+        "Veterinaria": "🩺 Veterinary Care",
+        "Paseo": "🦮 Dog Walking",
+        "Guardería": "🏡 Boarding / Daycare"
+      },
+      "reviews": "★ {{rating}} ({{count}} reviews)",
+      "verified": "✔ Verified Provider",
+      "priceLabel": "Starting from",
+      "viewProfile": "View profile & prices",
+      "bookNow": "Book now →"
+    },
+    "empty": {
+      "title": "No available services found matching these criteria in your area",
+      "description": "Try expanding the search location or resetting the price filters to see the highest-rated providers near you.",
+      "resetButton": "Reset filters and view all providers"
+    },
+    "modal": {
+      "closeAriaLabel": "Close provider details",
+      "meta": "📍 {{address}} · ★ {{rating}} ({{count}} verified reviews)",
+      "servicesTitle": "Services & Pricing",
+      "duration": "Approx. duration: {{duration}}",
+      "hoursTitle": "🕒 Business Hours",
+      "verifiedTitle": "🛡️ Verified Reviews",
+      "verifiedDescription": "Only pet owners who completed a real booking on PetCare can review this provider.",
+      "reviewsTitle": "Recent client reviews",
+      "keepExploring": "Keep exploring",
+      "bookWithProvider": "📅 Book a service with this provider →"
+    }
+  },
+  "info": {
+    "header": {
+      "tag": "My Account",
+      "title": "My Pets & Profile",
+      "description": "Register your pets' size, behavior, and medical history so the provider knows them before the appointment.",
+      "addButton": "Register New Pet"
+    },
+    "form": {
+      "title": "New Pet Profile",
+      "cancel": "Cancel ✕",
+      "nameLabel": "Pet name",
+      "namePlaceholder": "e.g. Toby",
+      "breedLabel": "Species & Breed",
+      "breedPlaceholder": "e.g. Dog · Beagle",
+      "sizeLabel": "Age & Size",
+      "sizes": {
+        "small": "Small (under 10 kg)",
+        "medium": "Medium (10 to 25 kg)",
+        "large": "Large (over 25 kg)"
+      },
+      "notesLabel": "Behavior, routines, or medical history",
+      "notesPlaceholder": "e.g. Allergic to chicken, friendly with other dogs, nervous during nail trimming.",
+      "submit": "Save Pet",
+      "submitting": "Saving..."
+    },
+    "profile": {
+      "verifiedBadge": "Verified Account",
+      "emailLabel": "Email:",
+      "phoneLabel": "Phone / WhatsApp:",
+      "locationLabel": "Default location:",
+      "notificationsLabel": "Email notifications:"
+    },
+    "pet": {
+      "notesTitle": "📋 Profile visible to the provider:",
+      "idLabel": "Pet ID #{{id}}",
+      "bookAppointment": "📅 Book an appointment →",
+      "activeStatus": "Active profile"
+    }
+  },
+  "placeholders": {
+    "login": {
+      "tag": "Platform Access",
+      "title": "Sign In",
+      "hint": "Module reserved for the Authentication owner",
+      "description": "This module will be implemented by the team member assigned to Authentication."
+    },
+    "register": {
+      "tag": "User Registration",
+      "title": "Create a PetCare Account",
+      "hint": "Module reserved for the Authentication owner",
+      "description": "This module will be implemented by the team member assigned to Registration and Authentication."
+    },
+    "bookings": {
+      "tag": "Services & Appointments",
+      "title": "Bookings & Control Panel",
+      "hint": "Module reserved for the Bookings owner",
+      "description": "This module will be implemented by the team member assigned to Bookings Management."
+    }
+  },
+  "providersData": {
+    "1": {
+      "hours": "Monday to Friday: 8:00 AM - 6:00 PM · Saturdays: 9:00 AM - 4:00 PM",
+      "description": "Specialists in hypoallergenic baths, commercial and breed cuts, nail trimming, and ear cleaning. We provide calm handling for nervous pets.",
+      "services": {
+        "0": {
+          "name": "Hypoallergenic Bath + Coat Trim",
+          "duration": "90 min"
+        },
+        "1": {
+          "name": "Basic Bath + Ear & Nail Cleaning",
+          "duration": "60 min"
+        },
+        "2": {
+          "name": "Special De-shedding for Large Dogs",
+          "duration": "90 min"
+        }
+      },
+      "reviews": {
+        "0": "Excellent care with Luna, they respected the scheduled time and were very gentle with the dryer.",
+        "1": "Transparent prices from the start and the place is very clean."
+      }
+    },
+    "2": {
+      "hours": "Monday to Saturday: 7:30 AM - 7:00 PM · Sundays: 9:00 AM - 2:00 PM",
+      "description": "Over 15 years caring for the health of dogs and cats. General medical consultation, vaccination, deworming, preventive checkups, and specialist referrals.",
+      "services": {
+        "0": {
+          "name": "General Veterinary Medical Consultation",
+          "duration": "40 min"
+        },
+        "1": {
+          "name": "Annual Vaccine + Checkup",
+          "duration": "30 min"
+        },
+        "2": {
+          "name": "Preventive Assessment & Deworming",
+          "duration": "30 min"
+        }
+      },
+      "reviews": {
+        "0": "Dr. Carlos explains every procedure very clearly and patiently.",
+        "1": "Very punctual with the appointment scheduled through the platform."
+      }
+    },
+    "3": {
+      "hours": "Monday to Saturday: 6:30 AM - 5:00 PM",
+      "description": "Professional dog walker with 5 years of experience. Small groups sorted by size and temperament, with photo updates sent during the walk.",
+      "services": {
+        "0": {
+          "name": "Recreational Group Walk (60 minutes)",
+          "duration": "60 min"
+        },
+        "1": {
+          "name": "Personalized Individual Walk (60 minutes)",
+          "duration": "60 min"
+        },
+        "2": {
+          "name": "Home Visit & Companionship",
+          "duration": "90 min"
+        }
+      },
+      "reviews": {
+        "0": "He sends me photos and videos throughout the walk, giving me total peace of mind."
+      }
+    },
+    "4": {
+      "hours": "Monday to Sunday: 6:30 AM - 6:30 PM",
+      "description": "Day camp, daytime daycare, and cage-free temporary boarding with continuous supervision and safe green areas.",
+      "services": {
+        "0": {
+          "name": "Recreational Daycare Pass (Full Day)",
+          "duration": "8 hours"
+        },
+        "1": {
+          "name": "Weekend Temporary Boarding (Per night)",
+          "duration": "24 hours"
+        }
+      },
+      "reviews": {
+        "0": "They keep very thorough records of feeding and care routines."
+      }
+    }
+  },
+  "petsData": {
+    "1": {
+      "breed": "Dog · Golden Retriever · 3 years old",
+      "size": "Large (28 kg)",
+      "status": "Vaccines up to date",
+      "notes": "Friendly with other animals, but gets nervous with loud dryer noise."
+    },
+    "2": {
+      "breed": "Cat · Domestic Shorthair · 2 years old",
+      "size": "Small (4.2 kg)",
+      "status": "Checkups up to date",
+      "notes": "Shy with strangers during the first few minutes of a consultation."
+    }
+  },
+  "ownerData": {
+    "subtitle": "Independent professional · 29 years old",
+    "notifications": "Active (24h before)"
+  },
+  "petStatuses": {
+    "Ficha activa": "Active profile",
+    "Vacunas al día": "Vaccines up to date",
+    "Control al día": "Checkups up to date"
+  }
+}
