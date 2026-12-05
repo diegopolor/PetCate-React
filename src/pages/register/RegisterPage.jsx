@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { ModuleHeader } from '../../components/common/ModuleHeader';
-import { Card } from '../../components/ui/Card';
+import { RegisterForm } from './components/RegisterForm';
 
 /**
- * Vista base reservada para el módulo de registro de usuarios (asignado al equipo).
+ * Página de registro de propietarios y proveedores.
  */
 export function RegisterPage() {
   const { t } = useTranslation();
@@ -12,21 +11,26 @@ export function RegisterPage() {
   return (
     <section className="animate-fade-in">
       <ModuleHeader
-        tag={t('placeholders.register.tag')}
-        title={t('placeholders.register.title')}
-        hint={t('placeholders.register.hint')}
+        tag={t('auth.register.tag')}
+        title={t('auth.register.title')}
+        hint={t('auth.register.hint')}
       />
-      <Card className="p-8 text-center">
-        <p className="text-sm text-slate-600 mb-4">
-          {t('placeholders.register.description')}
-        </p>
-        <Link
-          to="/"
-          className="text-xs font-bold text-brand-600 hover:text-brand-700 underline"
-        >
-          {t('nav.backToExplore')}
-        </Link>
-      </Card>
+
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-10 max-w-4xl mx-auto">
+        <div className="text-center max-w-xl mx-auto mb-8">
+          <span className="bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold px-3 py-1 rounded-full">
+            {t('auth.register.intro.pill')}
+          </span>
+          <h3 className="text-[1.75rem] font-extrabold text-slate-900 mt-2">
+            {t('auth.register.intro.title')}
+          </h3>
+          <p className="text-sm text-slate-500 mt-1">
+            {t('auth.register.intro.subtitle')}
+          </p>
+        </div>
+
+        <RegisterForm />
+      </div>
     </section>
   );
 }
