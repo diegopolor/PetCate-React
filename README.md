@@ -1,6 +1,6 @@
 # PetCare — Plataforma Web React + Vite
 
-Aplicación web para la gestión y consulta de servicios relacionados con el cuidado de mascotas. Esta versión corresponde a la migración del prototipo estático HTML/CSS/JS hacia una arquitectura modular moderna en **React + Vite**, consumiendo una API REST simulada mediante **JSON Server** y aplicando principios **SOLID**.
+Aplicación web para la gestión y consulta de servicios relacionados con el cuidado de mascotas. Esta versión corresponde a la migración del prototipo estático HTML/CSS/JS hacia una arquitectura modular moderna en **React + Vite**, consumiendo una API REST simulada mediante **JSON Server**.
 
 ---
 
@@ -50,7 +50,7 @@ PetCare conecta propietarios de mascotas con proveedores verificados (veterinari
 
 ## Requisitos Previos
 
-- **Node.js** `>= 20.x`
+- **Node.js** `>= 20.x` (versión fijada recomendada en `.nvmrc` y `.node-version`: `22.23.4`)
 - **npm** `>= 10.x`
 
 ---
@@ -163,6 +163,8 @@ react/
 │   ├── pre-commit                      # lint-staged + format + format:check
 │   └── commit-msg                      # Validación Conventional Commits vía commitlint
 ├── .gitattributes                      # Normalización LF entre sistemas operativos
+├── .node-version                       # Versión de Node.js (22.23.4)
+├── .nvmrc                              # Versión de Node.js para nvm / fnm
 ├── .prettierignore
 ├── .prettierrc
 ├── commitlint.config.js
