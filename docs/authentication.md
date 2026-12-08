@@ -19,12 +19,16 @@ los permitidos.
 
 ## Usuarios de prueba
 
-Definidos en `server/db.json`. Contraseña de ambos: `PetCare2026`.
+Credenciales por defecto, definidas en `server/db.json` (la contraseña se
+guarda como hash SHA-256; aquí se indica el valor en claro para pruebas).
 
-| Rol         | Correo                           | Perfil en Login |
-| ----------- | -------------------------------- | --------------- |
-| Propietario | `laura.martinez@petcare.co`      | Propietario     |
-| Proveedor   | `carlos.sanfrancisco@petcare.co` | Proveedor       |
+| Rol         | Usuario (correo)                 | Contraseña    | Perfil a elegir en Login |
+| ----------- | -------------------------------- | ------------- | ------------------------ |
+| Propietario | `laura.martinez@petcare.co`      | `PetCare2026` | Propietario              |
+| Proveedor   | `carlos.sanfrancisco@petcare.co` | `PetCare2026` | Proveedor                |
+
+El campo "usuario" del Login es el correo electrónico. Estas credenciales son
+solo para el entorno académico; no deben reutilizarse en ningún otro sistema.
 
 ## Política de acceso
 
