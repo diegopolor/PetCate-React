@@ -6,32 +6,15 @@ Aplicación web para la gestión y consulta de servicios relacionados con el cui
 
 ## Tabla de Contenidos
 
-1. [Contexto y Alcance](#contexto-y-alcance)
-2. [Stack Tecnológico](#stack-tecnológico)
-3. [Requisitos Previos](#requisitos-previos)
-4. [Instalación y Ejecución](#instalación-y-ejecución)
-5. [Scripts Disponibles](#scripts-disponibles)
-6. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
-7. [Rutas y Módulos](#rutas-y-módulos)
-8. [API REST Simulada (`server/db.json`)](#api-rest-simulada-serverdbjson)
-9. [Internacionalización (i18n)](#internacionalización-i18n)
-10. [Sistema Visual y Tailwind CSS](#sistema-visual-y-tailwind-css)
-11. [Principios SOLID y Convenciones](#principios-solid-y-convenciones)
-12. [Calidad de Código y Git Hooks](#calidad-de-código-y-git-hooks)
-
----
-
-## Contexto y Alcance
-
-PetCare conecta propietarios de mascotas con proveedores verificados (veterinarias, peluquerías, paseadores y guarderías) y centraliza las fichas médicas y de comportamiento de cada mascota.
-
-### Distribución de Módulos del Equipo
-
-| Módulo                               | Estado                               | Responsabilidad                                        |
-| ------------------------------------ | ------------------------------------ | ------------------------------------------------------ |
-| Infraestructura, Layout, Home e Info | Implementado                         | Configuración base, componentes compartidos, Home/Info |
-| Login y Register                     | Vista base reservada (`placeholder`) | Integrante responsable de Autenticación y Registro     |
-| Bookings                             | Vista base reservada (`placeholder`) | Integrante responsable de Gestión de Reservas          |
+1. [Stack Tecnológico](#stack-tecnológico)
+2. [Requisitos Previos](#requisitos-previos)
+3. [Instalación y Ejecución](#instalación-y-ejecución)
+4. [Scripts Disponibles](#scripts-disponibles)
+5. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
+6. [Rutas y Módulos](#rutas-y-módulos)
+7. [API REST Simulada (`server/db.json`)](#api-rest-simulada-serverdbjson)
+8. [Cómo hacer commits](#cómo-hacer-commits)
+9. [Cómo agregar traducciones](#cómo-agregar-traducciones)
 
 ---
 
@@ -58,16 +41,13 @@ PetCare conecta propietarios de mascotas con proveedores verificados (veterinari
 ## Instalación y Ejecución
 
 ```bash
-# 1. Ingresar a la carpeta del proyecto React
-cd react
-
-# 2. Instalar dependencias (configura automáticamente los hooks de Husky)
+# 1. Instalar dependencias (configura automáticamente los hooks de Husky)
 npm install
 
-# 3. Terminal 1: iniciar la API REST simulada con JSON Server (puerto 3001)
+# 2. Terminal 1: iniciar la API REST simulada con JSON Server (puerto 3001)
 npm run server
 
-# 4. Terminal 2: iniciar el servidor de desarrollo de Vite (puerto 5173)
+# 3. Terminal 2: iniciar el servidor de desarrollo de Vite (puerto 5173)
 npm run dev
 ```
 
@@ -86,8 +66,6 @@ Definidas en `server/db.json`. El "usuario" del Login es el correo electrónico;
 | ----------- | -------------------------------- | ------------- | --------------- |
 | Propietario | `laura.martinez@petcare.co`      | `PetCare2026` | Propietario     |
 | Proveedor   | `carlos.sanfrancisco@petcare.co` | `PetCare2026` | Proveedor       |
-
-Solo para el entorno académico. Más detalles en [`docs/authentication.md`](docs/authentication.md).
 
 ---
 
@@ -204,21 +182,6 @@ El enrutamiento se gestiona en `src/routes/AppRouter.jsx` dentro de `MainLayout`
 | `/register` | `RegisterPage` | Registro de propietarios y proveedores. Solo invitados.            |
 | `*`         | Redirect → `/` | Redirección por defecto para rutas no definidas.                   |
 
-La política de acceso por rol (`src/utils/routeAccess.js`) es la única fuente de verdad para el router y para el filtrado de la navegación. Ver [`docs/authentication.md`](docs/authentication.md).
-
-### Funcionalidades Migradas
-
-- **Home (`HomePage`):**
-  - Buscador multidimensional por categoría de servicio, zona/localidad y tarifa máxima.
-  - Accesos rápidos por categoría con conteo total y contador dinámico de resultados filtrados.
-  - Tarjetas de proveedores verificados con calificación, tarifas en COP y acceso directo a reserva (`/bookings?provider=<id>`).
-  - Estado vacío asistido con restablecimiento rápido de filtros (`EmptyState`).
-  - Modal detallado (`ProviderDetailModal`) con desglose de servicios, horarios, garantía de reseñas verificadas y opiniones recientes.
-- **Info (`InfoPage`):**
-  - Tarjeta de perfil del titular (`OwnerProfileCard`) con estado de verificación y datos de contacto.
-  - Listado dinámico de fichas de mascotas (`PetCard`) con notas de comportamiento visibles para el proveedor.
-  - Formulario desplegable (`NewPetForm`) para registrar nuevas mascotas, persistiendo en `server/db.json` cuando JSON Server está activo.
-
 ---
 
 ## API REST Simulada (`server/db.json`)
@@ -239,59 +202,133 @@ Endpoints disponibles al ejecutar `npm run server`:
 
 ---
 
-## Internacionalización (i18n)
+## Cómo hacer commits
 
-- Implementada con `i18next` y `react-i18next` en `src/i18n/index.js`.
-- Idiomas disponibles: **Español (`es`)** (por defecto) e **Inglés (`en`)**.
-- El selector `LanguageSwitcher` en el `Navbar` permite alternar el idioma en tiempo real y persiste la preferencia en `localStorage` bajo la clave `petcare_language`.
-- Las etiquetas de navegación, formularios, mensajes de estado vacío, modales y fichas iniciales se traducen desde `src/i18n/locales/es.json` y `src/i18n/locales/en.json`, manteniendo respaldo automático (`defaultValue`) para registros creados dinámicamente.
+Los commits pasan por dos hooks de Husky (`.husky/`). Si alguno falla, el commit **no se crea**.
+
+### 1. `pre-commit`
+
+Se ejecuta antes de crear el commit, en este orden:
+
+1. `npx lint-staged`: sobre los archivos preparados (`git add`) aplica `eslint --fix` y `prettier --write` a `*.{js,jsx}`, y `prettier --write` a `*.{json,css,md,html}`.
+2. `npm run format`: formatea **todo** el proyecto con Prettier.
+3. `npm run format:check`: falla si queda algún archivo sin formatear.
+
+> `npm run format` puede modificar archivos que no estaban en el commit. Esos cambios quedan sin preparar; revísalos con `git status` después de commitear.
+
+Para evitar sorpresas, antes de commitear ejecuta:
+
+```bash
+npm run lint
+npm run format
+npm test
+git add <archivos>
+```
+
+### 2. `commit-msg`
+
+Ejecuta `commitlint` con `@commitlint/config-conventional` (**Conventional Commits**) sobre el mensaje:
+
+```text
+<tipo>(<alcance opcional>): <descripción corta>
+
+[cuerpo opcional, separado por una línea en blanco]
+```
+
+Reglas que valida:
+
+- **Tipo obligatorio** y en minúscula: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- **Descripción obligatoria**, sin punto final y sin empezar en mayúscula.
+- **Encabezado de máximo 100 caracteres.**
+- Si hay cuerpo, debe ir separado del encabezado por una línea en blanco.
+
+### Ejemplos válidos
+
+```bash
+git commit -m "feat(bookings): add booking creation"
+git commit -m "fix(bookings): prevent unauthorized booking access"
+git commit -m "refactor(bookings): extract booking service"
+git commit -m "test(bookings): add booking functionality tests"
+git commit -m "docs: update project documentation"
+git commit -m "chore: configure eslint and prettier"
+```
+
+### Ejemplos que serán rechazados
+
+```bash
+git commit -m "Agrego reservas"            # sin tipo
+git commit -m "Feat: add bookings"         # tipo en mayúscula
+git commit -m "feat(bookings): Add form."  # descripción con mayúscula y punto final
+```
+
+### Flujo de ramas
+
+- Trabaja en una rama `feature/<nombre>`; no hagas commits directos en `main` ni `develop`.
+- Publícala con `git push -u origin feature/<nombre>` y abre un Pull Request.
+- No uses `--no-verify` para saltarte los hooks.
 
 ---
 
-## Sistema Visual y Tailwind CSS
+## Cómo agregar traducciones
 
-Los tokens del diseño original en Figma/CSS se encuentran definidos mediante `@theme` en `src/index.css`:
+La internacionalización usa `i18next` + `react-i18next` (`src/i18n/index.js`). Idiomas: **español `es`** (base y respaldo) e **inglés `en`**. La preferencia se guarda en `localStorage` con la clave `petcare_language`.
 
-- **Tipografía:** `Plus Jakarta Sans` (cargada desde Google Fonts en `index.html`).
-- **Paleta principal (`brand`):** Gama Teal (`#f0fdfa` a `#042f2e`, acento principal `#0d9488`).
-- **Paleta de acento (`coral`):** Gama Coral (`#fff7ed` a `#c2410c`, botón CTA `#f97316`).
-- **Neutros y estados:** Escalas `slate`, `emerald`, `amber` y `rose` de Tailwind CSS v4.
+### 1. Agrega la clave en **ambos** archivos
 
----
+Cada texto debe existir con la misma ruta en:
 
-## Principios SOLID y Convenciones
+- `src/i18n/locales/es.json`
+- `src/i18n/locales/en.json`
 
-- **Single Responsibility (SRP):** La lógica de estado y consumo de API vive en hooks (`useProviders`, `usePets`) y servicios (`providerService`, `petService`); los componentes se enfocan únicamente en presentación.
-- **Open/Closed y Liskov (OCP/LSP):** Componentes base (`Button`, `Badge`, `Card`, `Modal`, `Navbar`, `Footer`) extensibles mediante props y variantes consistentes.
-- **Interface Segregation (ISP):** Props específicas y acotadas por componente.
-- **Dependency Inversion (DIP):** Los hooks y páginas consumen abstracciones de servicio (`src/services/`) desacopladas de la configuración directa de Axios (`apiClient.js`).
+```json
+{
+  "bookings": {
+    "title": "Mis reservas"
+  }
+}
+```
 
-### Convenciones de Nombres
+```json
+{
+  "bookings": {
+    "title": "My bookings"
+  }
+}
+```
 
-- **Componentes:** `PascalCase` (`Navbar.jsx`, `ProviderCard.jsx`).
-- **Hooks:** `camelCase` con prefijo `use` (`useProviders.js`, `usePets.js`).
-- **Servicios y utilidades:** `camelCase` (`petService.js`, `formatters.js`).
-- **Constantes globales:** `UPPER_SNAKE_CASE` (`NAV_ITEMS`, `PET_SIZE_OPTIONS`).
-- **Carpetas:** minúsculas (`components`, `layout`, `home`, `info`).
+Agrupa las claves por módulo o componente (`home`, `info`, `auth`, `bookings`...) y usa nombres descriptivos en `camelCase`.
 
----
+### 2. Úsala en el componente
 
-## Calidad de Código y Git Hooks
+```jsx
+import { useTranslation } from 'react-i18next';
 
-Al ejecutar `git commit` dentro de `react/`:
+export function BookingsTitle() {
+  const { t } = useTranslation();
+  return <h2>{t('bookings.title')}</h2>;
+}
+```
 
-1. **`pre-commit`** (`.husky/pre-commit`) ejecuta:
-   - `npx lint-staged`: aplica `eslint --fix` y `prettier --write` sobre archivos `*.{js,jsx}` preparados, y `prettier --write` sobre `*.{json,css,md,html}`.
-   - `npm run format`: formatea el proyecto completo con Prettier.
-   - `npm run format:check`: verifica que no existan archivos sin formatear.
-2. **`commit-msg`** (`.husky/commit-msg`) valida el mensaje mediante `commitlint` siguiendo **Conventional Commits**.
+### 3. Casos frecuentes
 
-Ejemplos de commits válidos:
+- **Variables:** `"greeting": "Hola, {{name}}"` y `t('greeting', { name })`.
+- **Datos que vienen de la API** (proveedores, mascotas): se traducen con claves construidas con el id y un respaldo con el valor original, para que los registros nuevos sigan mostrándose:
 
-- `chore: initialize vite project`
-- `chore: configure eslint and prettier`
-- `feat: implement navbar component`
-- `feat(home): migrate home page`
-- `feat(info): migrate information page`
-- `feat(i18n): add multilingual support with i18next`
-- `docs: update project documentation`
+  ```jsx
+  t(`providersData.${provider.id}.description`, {
+    defaultValue: provider.description,
+  });
+  ```
+
+- **Listas** (servicios, reseñas): se indexan por posición, por ejemplo `providersData.1.services.0.name`.
+- **Textos con emojis o símbolos:** inclúyelos en la traducción para que cada idioma controle el texto completo.
+
+### 4. Verifica
+
+- Cambia el idioma con el selector ES/EN del `Navbar` y comprueba que no aparezcan claves sin traducir (se verían como `bookings.title`).
+- No dejes textos fijos dentro de los componentes: toda cadena visible debe salir de `t(...)`.
+
+### Agregar un idioma nuevo
+
+1. Crea `src/i18n/locales/<codigo>.json` con la misma estructura que `es.json`.
+2. En `src/i18n/index.js`: impórtalo, agrégalo a `resources` y a `supportedLngs`, y añade una entrada en `SUPPORTED_LANGUAGES` (`{ code, label, name }`) para que aparezca en el selector.
