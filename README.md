@@ -76,7 +76,18 @@ URLs por defecto:
 - **Frontend (Vite):** `http://localhost:5173`
 - **API REST (JSON Server):** `http://localhost:3001`
 
-> **Respaldo sin conexión a JSON Server:** Si deseas cambiar la URL de la API, define `VITE_API_URL` en un archivo `.env` (por ejemplo `VITE_API_URL=http://localhost:3001`). Si JSON Server no se encuentra en ejecución, `providerService` y `petService` utilizan datos de respaldo definidos en `src/utils/constants.js` para mantener operativa la visualización de Home e Info.
+> **JSON Server es obligatorio:** Los datos de proveedores, mascotas, perfil y usuarios se leen únicamente de la API (ya no hay datos de respaldo en el código). Si deseas cambiar la URL de la API, define `VITE_API_URL` en un archivo `.env` (por ejemplo `VITE_API_URL=http://localhost:3001`). Sin `npm run server` en ejecución, Home e Info se verán vacías y el inicio de sesión mostrará un error de conexión.
+
+### Credenciales de prueba por defecto
+
+Definidas en `server/db.json`. El "usuario" del Login es el correo electrónico; elige en pantalla el perfil que corresponde a la cuenta.
+
+| Rol         | Usuario (correo)                 | Contraseña    | Perfil en Login |
+| ----------- | -------------------------------- | ------------- | --------------- |
+| Propietario | `laura.martinez@petcare.co`      | `PetCare2026` | Propietario     |
+| Proveedor   | `carlos.sanfrancisco@petcare.co` | `PetCare2026` | Proveedor       |
+
+Solo para el entorno académico. Más detalles en [`docs/authentication.md`](docs/authentication.md).
 
 ---
 
