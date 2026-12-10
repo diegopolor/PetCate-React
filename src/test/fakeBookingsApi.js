@@ -172,11 +172,15 @@ export function installFakeBookingsApi(apiClient, db = buildBookingsDb()) {
   });
 
   apiClient.post.mockImplementation(async (url, body) => {
+    const items = collection(url);
+    if (!items) throw notFound();
+    const name = url.split('/')[1];
+    const prefix = name === 'bookings' ? 'booking' : name.replace(/s$/, '');
     const created = {
       ...body,
-      id: `booking-${String(db.bookings.length + 1).padStart(3, '0')}`,
+      id: `${prefix}-${String(items.length + 1).padStart(3, '0')}`,
     };
-    collection(url).push(created);
+    items.push(created);
     return { data: created };
   });
 

@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { ModuleHeader } from '../../components/common/ModuleHeader';
+import { Alert } from '../../components/ui/Alert';
 import { Button } from '../../components/ui/Button';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { usePets } from '../../hooks/usePets';
 import { NewPetForm } from './components/NewPetForm';
 import { OwnerProfileCard } from './components/OwnerProfileCard';
@@ -15,6 +17,7 @@ export function InfoPage() {
     pets,
     ownerProfile,
     isLoading,
+    error,
     isFormOpen,
     isSubmitting,
     toggleForm,
@@ -62,6 +65,23 @@ export function InfoPage() {
                 />
               ))}
             </div>
+          ) : error ? (
+            <Alert variant="error">{t('info.empty.error')}</Alert>
+          ) : pets.length === 0 ? (
+            <EmptyState
+              icon="🐾"
+              title={t('info.empty.title')}
+              description={t('info.empty.description')}
+              action={
+                <Button
+                  variant="cardPrimary"
+                  onClick={toggleForm}
+                  className="px-5 py-3 text-[13px]"
+                >
+                  {t('info.empty.action')}
+                </Button>
+              }
+            />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {pets.map(pet => (

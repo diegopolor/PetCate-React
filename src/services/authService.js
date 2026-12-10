@@ -20,11 +20,12 @@ export class AuthError extends Error {
 
 const normalizeEmail = email => email.trim().toLowerCase();
 
-const toSessionUser = ({ id, role, name, email, location }) => ({
+const toSessionUser = ({ id, role, name, email, phone, location }) => ({
   id: String(id),
   role,
   name,
   email,
+  phone: phone ?? '',
   location,
   initials: name
     .replace(/^(Dr|Dra)\.?\s+/i, '')

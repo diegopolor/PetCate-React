@@ -189,6 +189,26 @@
       "status": "Control al día",
       "notes": "Tímido con personas desconocidas durante los primeros minutos de consulta.",
       "ownerId": "1"
+    },
+    {
+      "name": "negra",
+      "emoji": "🐕",
+      "breed": "caucasica",
+      "size": "Pequeño (menos de 10 kg)",
+      "status": "Ficha activa",
+      "notes": "loka",
+      "id": "CsoZ6-nKym0",
+      "ownerId": "OO7wG7TUACU"
+    },
+    {
+      "name": "angel",
+      "emoji": "🐕",
+      "breed": "yorki",
+      "size": "Pequeño (menos de 10 kg)",
+      "status": "Ficha activa",
+      "notes": "alergico al pollo",
+      "id": "hPAW2i_2yL4",
+      "ownerId": "OO7wG7TUACU"
     }
   ],
   "ownerProfile": {
@@ -250,6 +270,30 @@
       "status": "pending",
       "createdAt": "2026-12-08T21:44:27.202Z",
       "id": "p699tJkT974"
+    },
+    {
+      "ownerId": "OO7wG7TUACU",
+      "providerId": "1",
+      "petId": "CsoZ6-nKym0",
+      "serviceId": "svc-1-1",
+      "date": "2026-12-11",
+      "time": "10:30",
+      "note": "",
+      "status": "pending",
+      "createdAt": "2026-12-10T05:07:23.304Z",
+      "id": "MTqkEj6V0gg"
+    },
+    {
+      "ownerId": "OO7wG7TUACU",
+      "providerId": "2",
+      "petId": "CsoZ6-nKym0",
+      "serviceId": "svc-2-1",
+      "date": "2026-12-11",
+      "time": "10:30",
+      "note": "",
+      "status": "pending",
+      "createdAt": "2026-12-10T05:07:37.042Z",
+      "id": "qZ-RSUE1mM0"
     }
   ],
   "users": [
@@ -274,6 +318,16 @@
       "address": "Av. Cra 15 # 118-45, Usaquén",
       "passwordHash": "d4c2fe113a03b5cf6919ea6aaeccce2cdb9a31a6039f8914221e683e313f11eb",
       "createdAt": "2026-01-15T10:05:00.000Z"
+    },
+    {
+      "role": "propietario",
+      "name": "cristian andres calderon perez",
+      "location": "Chapinero, Bogotá",
+      "email": "ccalderonperez2011@gmail.com",
+      "phone": "3163626416",
+      "passwordHash": "27bc3775b972deb47c755918107f906aba9bfbc0ff729676a371ef31adcf938c",
+      "createdAt": "2026-12-10T03:54:19.847Z",
+      "id": "OO7wG7TUACU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
