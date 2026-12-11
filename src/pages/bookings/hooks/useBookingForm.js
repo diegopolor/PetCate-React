@@ -13,6 +13,7 @@ import {
 export function useBookingForm({
   actor,
   initialProviderId,
+  initialPetId,
   onSubmit,
   service = bookingService,
 }) {
@@ -40,13 +41,16 @@ export function useBookingForm({
         const initial =
           providerList.find(p => String(p.id) === String(initialProviderId)) ??
           providerList[0];
+        const initialPet =
+          petList.find(item => String(item.id) === String(initialPetId)) ??
+          petList[0];
         setProviders(providerList);
         setPets(petList);
         setValues(prev => ({
           ...prev,
           providerId: initial?.id ?? '',
           serviceId: initial?.services[0]?.id ?? '',
-          petId: petList[0]?.id ?? '',
+          petId: initialPet?.id ?? '',
         }));
       })
       .catch(err => isActive && setCatalogError(err))
@@ -54,7 +58,7 @@ export function useBookingForm({
     return () => {
       isActive = false;
     };
-  }, [actor, service, initialProviderId]);
+  }, [actor, service, initialProviderId, initialPetId]);
 
   useEffect(() => {
     if (!values.providerId || !values.date) return undefined;
@@ -69,12 +73,15 @@ export function useBookingForm({
   }, [service, values.providerId, values.date, slotsVersion]);
 
   const provider = useMemo(
-    () => providers.find(item => item.id === values.providerId) ?? null,
+    () =>
+      providers.find(item => String(item.id) === String(values.providerId)) ??
+      null,
     [providers, values.providerId]
   );
   const selectedService =
     provider?.services.find(item => item.id === values.serviceId) ?? null;
-  const pet = pets.find(item => item.id === values.petId) ?? null;
+  const pet =
+    pets.find(item => String(item.id) === String(values.petId)) ?? null;
 
   const setField = useCallback((field, value) => {
     setValues(prev => ({ ...prev, [field]: value }));
@@ -83,7 +90,9 @@ export function useBookingForm({
 
   const selectProvider = useCallback(
     providerId => {
-      const next = providers.find(item => item.id === providerId);
+      const next = providers.find(
+        item => String(item.id) === String(providerId)
+      );
       setValues(prev => ({
         ...prev,
         providerId,

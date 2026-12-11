@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import { exactMatch } from '../utils/exactMatch';
 import { resolvePetEmoji } from '../utils/formatters';
 
 /**
@@ -11,8 +12,21 @@ export const petService = {
     return data;
   },
 
-  async create(petPayload) {
+  async getByOwner(ownerId) {
+    const { data } = await apiClient.get('/pets', {
+      params: exactMatch({ ownerId }),
+    });
+    return data;
+  },
+
+  async create(petPayload, ownerId) {
+    const resolvedOwnerId = ownerId ?? petPayload.ownerId;
+    if (resolvedOwnerId == null || String(resolvedOwnerId).trim() === '') {
+      throw new Error('OWNER_ID_REQUIRED');
+    }
+
     const newPet = {
+      ownerId: String(resolvedOwnerId),
       name: petPayload.name.trim(),
       emoji: resolvePetEmoji(petPayload.breed),
       breed: petPayload.breed.trim(),

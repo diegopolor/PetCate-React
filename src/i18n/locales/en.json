@@ -128,6 +128,12 @@
       "idLabel": "Pet ID #{{id}}",
       "bookAppointment": "📅 Book an appointment →",
       "activeStatus": "Active profile"
+    },
+    "empty": {
+      "title": "You don't have any pets registered yet",
+      "description": "Create your first pet profile to start booking appointments with verified providers.",
+      "action": "Register my first pet",
+      "error": "Could not load your pets. Please check your server connection."
     }
   },
   "placeholders": {

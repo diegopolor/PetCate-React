@@ -51,7 +51,7 @@ export function PetCard({ pet }) {
           {t('info.pet.idLabel', { id: formatPetId(pet.id) })}
         </span>
         <Link
-          to="/bookings"
+          to={`/bookings?pet=${encodeURIComponent(pet.id)}`}
           className="text-xs font-bold text-brand-600 hover:text-brand-700 underline"
         >
           {t('info.pet.bookAppointment')}

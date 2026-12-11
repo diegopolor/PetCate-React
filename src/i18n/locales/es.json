@@ -128,6 +128,12 @@
       "idLabel": "ID Mascota #{{id}}",
       "bookAppointment": "📅 Agendarle cita →",
       "activeStatus": "Ficha activa"
+    },
+    "empty": {
+      "title": "Aún no tienes mascotas registradas",
+      "description": "Crea la ficha de tu primera mascota para empezar a agendar citas con proveedores verificados.",
+      "action": "Registrar mi primera mascota",
+      "error": "No se pudieron cargar tus mascotas. Revisa la conexión con el servidor."
     }
   },
   "placeholders": {

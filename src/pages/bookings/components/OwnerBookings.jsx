@@ -11,6 +11,7 @@ export function OwnerBookings({
   bookings,
   isSubmitting,
   initialProviderId,
+  initialPetId,
   onCreate,
   onCancel,
   onViewChange,
@@ -31,6 +32,7 @@ export function OwnerBookings({
     <BookingForm
       actor={actor}
       initialProviderId={initialProviderId}
+      initialPetId={initialPetId}
       isSubmitting={isSubmitting}
       onSubmit={onCreate}
       onCreated={() => onViewChange(OWNER_VIEWS.MINE)}

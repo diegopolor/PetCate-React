@@ -77,6 +77,7 @@ export function BookingsPage() {
         bookings={bookingsApi.bookings}
         isSubmitting={bookingsApi.isSubmitting}
         initialProviderId={searchParams.get('provider')}
+        initialPetId={searchParams.get('pet')}
         onCreate={bookingsApi.createBooking}
         onCancel={bookingsApi.cancelBooking}
         onViewChange={setActiveTab}

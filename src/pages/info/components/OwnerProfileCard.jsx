@@ -7,6 +7,9 @@ import { Card } from '../../../components/ui/Card';
  */
 export function OwnerProfileCard({ profile }) {
   const { t } = useTranslation();
+  const subtitle = profile.roleKey
+    ? [t(profile.roleKey), profile.location].filter(Boolean).join(' · ')
+    : t('ownerData.subtitle', { defaultValue: profile.subtitle });
 
   const infoRows = [
     {
@@ -48,9 +51,7 @@ export function OwnerProfileCard({ profile }) {
           <h3 className="text-lg font-extrabold text-slate-900 mt-0.5">
             {profile.name}
           </h3>
-          <p className="text-xs text-slate-500">
-            {t('ownerData.subtitle', { defaultValue: profile.subtitle })}
-          </p>
+          <p className="text-xs text-slate-500">{subtitle}</p>
         </div>
       </div>
 

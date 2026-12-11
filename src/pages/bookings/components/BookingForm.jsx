@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Alert } from '../../../components/ui/Alert';
 import { formatCOP } from '../../../utils/formatters';
 import { useBookingForm } from '../hooks/useBookingForm';
@@ -63,11 +64,17 @@ function TimeSlotButton({ slot, isBusy, isActive, onSelect }) {
 export function BookingForm({
   actor,
   initialProviderId,
+  initialPetId,
   isSubmitting,
   onSubmit,
   onCreated,
 }) {
-  const form = useBookingForm({ actor, initialProviderId, onSubmit });
+  const form = useBookingForm({
+    actor,
+    initialProviderId,
+    initialPetId,
+    onSubmit,
+  });
   const { values, provider, fieldErrors } = form;
 
   const handleConfirm = async () => {
@@ -92,7 +99,10 @@ export function BookingForm({
   if (form.pets.length === 0) {
     return (
       <Alert variant="error">
-        Necesitas registrar al menos una mascota para agendar una cita.
+        Necesitas registrar al menos una mascota para agendar una cita.{' '}
+        <Link to="/info" className="underline font-bold ml-1">
+          Ir a Mis Mascotas
+        </Link>
       </Alert>
     );
   }
