@@ -189,6 +189,15 @@
       "status": "Control al día",
       "notes": "Tímido con personas desconocidas durante los primeros minutos de consulta.",
       "ownerId": "1"
+    },
+    {
+      "name": "Miguel",
+      "emoji": "🐕",
+      "breed": "Dog",
+      "size": "Pequeño (menos de 10 kg)",
+      "status": "Ficha activa",
+      "notes": "Hola",
+      "id": "PaU7gHwh-fk"
     }
   ],
   "ownerProfile": {
@@ -274,6 +283,16 @@
       "address": "Av. Cra 15 # 118-45, Usaquén",
       "passwordHash": "d4c2fe113a03b5cf6919ea6aaeccce2cdb9a31a6039f8914221e683e313f11eb",
       "createdAt": "2026-01-15T10:05:00.000Z"
+    },
+    {
+      "role": "propietario",
+      "name": "Diego Polo Rada",
+      "location": "Chapinero, Bogotá",
+      "email": "diegopolorada@gmail.com",
+      "phone": "3024400044",
+      "passwordHash": "24131e4ca593105d13c9479510cf87e903633d45b354caaa79ec5ff25ce5bf70",
+      "createdAt": "2026-12-10T04:01:22.118Z",
+      "id": "0h6YAPjlNs4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
